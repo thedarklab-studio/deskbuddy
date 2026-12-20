@@ -1,0 +1,51 @@
+{
+ "description": "Big round eyes that pulse. It needs you.",
+ "frames": [
+  {
+   "ms": 520,
+   "shapes": [
+    {
+     "rect": [
+      23.0,
+      10,
+      36,
+      44
+     ],
+     "round": 18
+    },
+    {
+     "rect": [
+      69.0,
+      10,
+      36,
+      44
+     ],
+     "round": 18
+    }
+   ]
+  },
+  {
+   "ms": 520,
+   "shapes": [
+    {
+     "rect": [
+      25.0,
+      13,
+      32,
+      38
+     ],
+     "round": 16
+    },
+    {
+     "rect": [
+      71.0,
+      13,
+      32,
+      38
+     ],
+     "round": 16
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "facePack": "robot",
+  "button": {
+    "shortPress": "focus-timer",
+    "doublePress": "nothing",
+    "hold": "nothing",
+    "doublePressWithinSeconds": 0.4,
+    "holdAfterSeconds": 1
+  },
+  "events": {
+    "working": {
+      "face": "working",
+      "label": "Working"
+    },
+    "needs-you": {
+      "face": "waiting",
+      "label": "Needs you",
+      "urgent": true
+    },
+    "done": {
+      "face": "done",
+      "label": "Done",
+      "seconds": 6
+    },
+    "asleep": {
+      "face": "asleep",
+      "onlyWhenNothingElse": true,
+      "showIcon": false,
+      "showText": false
+    },
+    "unimpressed": {
+      "face": "unimpressed",
+      "seconds": 8,
+      "showIcon": false,
+      "showText": false
+    },
+    "new-video": {
+      "face": "new-video",
+      "label": "New video",
+      "seconds": 20,
+      "icon": "youtube"
+    },
+    "focus": {
+      "face": "working",
+      "label": "Focus"
+    },
+    "break": {
+      "face": "done",
+      "label": "Break"
+    }
+  },
+  "scripts": {
+    "focus-timer": {
+      "on": true,
+      "focusMinutes": 30,
+      "breakMinutes": 5
+    },
+    "new-video": {
+      "on": true,
+      "channelId": "UC8XUYz0CF8GGqpE8SGWs5mw",
+      "checkEveryMinutes": 15
+    }
+  }
+}

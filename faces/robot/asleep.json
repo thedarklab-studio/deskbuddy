@@ -1,0 +1,55 @@
+{
+ "description": "Robot powered down: two thin bars and a slow blinking dot.",
+ "frames": [
+  {
+   "ms": 1000,
+   "shapes": [
+    {
+     "rect": [
+      24,
+      36,
+      30,
+      3
+     ]
+    },
+    {
+     "rect": [
+      74,
+      36,
+      30,
+      3
+     ]
+    },
+    {
+     "rect": [
+      108,
+      20,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "ms": 1000,
+   "shapes": [
+    {
+     "rect": [
+      24,
+      36,
+      30,
+      3
+     ]
+    },
+    {
+     "rect": [
+      74,
+      36,
+      30,
+      3
+     ]
+    }
+   ]
+  }
+ ]
+}

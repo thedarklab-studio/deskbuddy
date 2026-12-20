@@ -1,0 +1,4 @@
+store.json
+node_modules/
+secrets.json
+logs/

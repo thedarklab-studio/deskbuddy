@@ -1,0 +1,17 @@
+{
+  "name": "deskbuddy",
+  "version": "0.1.0",
+  "description": "A small face on your desk that reacts to what happens on your computer.",
+  "type": "module",
+  "bin": {
+    "deskbuddy": "bin/deskbuddy.js"
+  },
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "check": "node harness/check.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

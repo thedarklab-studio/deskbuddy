@@ -1,0 +1,92 @@
+{
+ "description": "Half-closed eyes, a slow side glance. It has opinions.",
+ "frames": [
+  {
+   "ms": 2400,
+   "shapes": [
+    {
+     "rect": [
+      32.0,
+      14,
+      30,
+      36
+     ],
+     "round": 10
+    },
+    {
+     "rect": [
+      78.0,
+      14,
+      30,
+      36
+     ],
+     "round": 10
+    },
+    {
+     "rect": [
+      0,
+      0,
+      128,
+      31
+     ],
+     "erase": true
+    }
+   ]
+  },
+  {
+   "ms": 900,
+   "shapes": [
+    {
+     "rect": [
+      26.0,
+      14,
+      30,
+      36
+     ],
+     "round": 10
+    },
+    {
+     "rect": [
+      72.0,
+      14,
+      30,
+      36
+     ],
+     "round": 10
+    },
+    {
+     "rect": [
+      0,
+      0,
+      128,
+      31
+     ],
+     "erase": true
+    }
+   ]
+  },
+  {
+   "ms": 140,
+   "shapes": [
+    {
+     "rect": [
+      26.0,
+      30,
+      30,
+      4
+     ],
+     "round": 2
+    },
+    {
+     "rect": [
+      72.0,
+      30,
+      30,
+      4
+     ],
+     "round": 2
+    }
+   ]
+  }
+ ]
+}

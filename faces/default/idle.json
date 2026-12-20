@@ -1,0 +1,51 @@
+{
+ "description": "Calm, blinks now and then. This one is also built into the device.",
+ "frames": [
+  {
+   "ms": 3200,
+   "shapes": [
+    {
+     "rect": [
+      26.0,
+      14,
+      30,
+      36
+     ],
+     "round": 10
+    },
+    {
+     "rect": [
+      72.0,
+      14,
+      30,
+      36
+     ],
+     "round": 10
+    }
+   ]
+  },
+  {
+   "ms": 140,
+   "shapes": [
+    {
+     "rect": [
+      26.0,
+      30,
+      30,
+      4
+     ],
+     "round": 2
+    },
+    {
+     "rect": [
+      72.0,
+      30,
+      30,
+      4
+     ],
+     "round": 2
+    }
+   ]
+  }
+ ]
+}

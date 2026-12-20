@@ -1,0 +1,51 @@
+{
+ "description": "Eyes down, scanning side to side. Something is being worked on.",
+ "frames": [
+  {
+   "ms": 380,
+   "shapes": [
+    {
+     "rect": [
+      22.0,
+      34,
+      30,
+      12
+     ],
+     "round": 5
+    },
+    {
+     "rect": [
+      68.0,
+      34,
+      30,
+      12
+     ],
+     "round": 5
+    }
+   ]
+  },
+  {
+   "ms": 380,
+   "shapes": [
+    {
+     "rect": [
+      30.0,
+      34,
+      30,
+      12
+     ],
+     "round": 5
+    },
+    {
+     "rect": [
+      76.0,
+      34,
+      30,
+      12
+     ],
+     "round": 5
+    }
+   ]
+  }
+ ]
+}

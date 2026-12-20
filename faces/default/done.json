@@ -1,0 +1,91 @@
+{
+ "description": "Happy arched eyes with a small bounce. The job finished.",
+ "frames": [
+  {
+   "ms": 320,
+   "shapes": [
+    {
+     "rect": [
+      26,
+      18,
+      30,
+      30
+     ],
+     "round": 15
+    },
+    {
+     "rect": [
+      72,
+      18,
+      30,
+      30
+     ],
+     "round": 15
+    },
+    {
+     "rect": [
+      26,
+      30,
+      30,
+      30
+     ],
+     "round": 15,
+     "erase": true
+    },
+    {
+     "rect": [
+      72,
+      30,
+      30,
+      30
+     ],
+     "round": 15,
+     "erase": true
+    }
+   ]
+  },
+  {
+   "ms": 320,
+   "shapes": [
+    {
+     "rect": [
+      26,
+      15,
+      30,
+      30
+     ],
+     "round": 15
+    },
+    {
+     "rect": [
+      72,
+      15,
+      30,
+      30
+     ],
+     "round": 15
+    },
+    {
+     "rect": [
+      26,
+      27,
+      30,
+      30
+     ],
+     "round": 15,
+     "erase": true
+    },
+    {
+     "rect": [
+      72,
+      27,
+      30,
+      30
+     ],
+     "round": 15,
+     "erase": true
+    }
+   ]
+  }
+ ]
+}

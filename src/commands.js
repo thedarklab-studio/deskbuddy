@@ -10,7 +10,7 @@ const SEND_TIMEOUT_MS = 1500;
 
 const RUN = 'node bin/deskbuddy.js';
 
-const HELP = `deskbuddy: a small face that reacts to what happens on your computer.
+const HELP = `deskbuddy: an open source desk buddy that is easy to extend and customize.
 
   ${RUN} start
       Start it. Opens a preview at http://localhost:${DEFAULT_PORT}, with the settings.

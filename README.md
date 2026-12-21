@@ -1,6 +1,6 @@
 # deskbuddy
 
-A small face on your desk that reacts to what happens on your computer.
+An open source desk buddy that is easy to extend and customize. Make it react to anything on your computer.
 
 A project from [TheDarkLab.Studio](https://thedarklab.studio). The parts
 list, the wiring and the page that puts the software on the board are at

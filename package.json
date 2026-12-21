@@ -1,7 +1,7 @@
 {
   "name": "deskbuddy",
   "version": "0.1.0",
-  "description": "A small face on your desk that reacts to what happens on your computer.",
+  "description": "An open source desk buddy that is easy to extend and customize.",
   "type": "module",
   "bin": {
     "deskbuddy": "bin/deskbuddy.js"

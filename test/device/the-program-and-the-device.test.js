@@ -28,7 +28,7 @@ test('a problem goes in the log as what it is about, the script and a fixed kind
   problems.add('The script "tea-timer"', 'had an error: TypeError: cannot read the kettle');
   problems.add('The script "tea-timer"', 'had an error: TypeError: cannot read the kettle');
   problems.add('The button', 'is set to start "tea-timer" on a hold, but that script is not running.');
-  problems.add('What you edited', 'cannot be used, so deskbuddy keeps what it had. Bad JSON');
+  problems.add('What you edited', 'cannot be used, so tictac buddy keeps what it had. Bad JSON');
   problems.add('The script "my script"', 'stopped answering, so it was stopped.');
   const lines = file.text.trim().split('\n').map((line) => line.slice(26));
   assert.deepEqual(lines, [
@@ -40,7 +40,7 @@ test('a problem goes in the log as what it is about, the script and a fixed kind
 });
 
 test('a value from secrets.json that a script says, sends and throws never reaches the log', async () => {
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-secret-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-secret-'));
   try {
     mkdirSync(join(folder, 'scripts'));
     writeFileSync(join(folder, 'scripts', 'leaky.js'), [
@@ -97,11 +97,11 @@ test('the page shows the line about the desk buddy near the face, and it changes
     const page = await (await fetch(`http://127.0.0.1:${server.port}/`)).text();
     assert.match(page, /id="device"/);
     const stream = await fetch(`http://127.0.0.1:${server.port}/stream`);
-    const told = readStreamUntil(stream, (text) => text.includes('Connected to the desk buddy'));
+    const told = readStreamUntil(stream, (text) => text.includes('Connected to your tictac buddy'));
     await sleep(50);
-    preview.showDeviceStatus({ connected: true, text: 'Connected to the desk buddy on /dev/cu.usbmodem101' });
+    preview.showDeviceStatus({ connected: true, text: 'Connected to your tictac buddy on /dev/cu.usbmodem101' });
     const messages = (await told).split('\n\n').filter(Boolean).map((message) => JSON.parse(message.slice('data: '.length)));
-    assert.deepEqual(messages.map((message) => message.device), ['No device found. Is the USB cable plugged in?', 'Connected to the desk buddy on /dev/cu.usbmodem101']);
+    assert.deepEqual(messages.map((message) => message.device), ['No device found. Is the USB cable plugged in?', 'Connected to your tictac buddy on /dev/cu.usbmodem101']);
     assert.equal(messages[1].face, 'idle');
   } finally {
     await server.close();

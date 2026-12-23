@@ -14,7 +14,7 @@ const PROJECT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const LEAVE_OUT = ['node_modules', '.git', 'store.json'];
 
 function copyOfProject() {
-  const root = mkdtempSync(join(tmpdir(), 'deskbuddy-harness-'));
+  const root = mkdtempSync(join(tmpdir(), 'tictac-buddy-harness-'));
   cpSync(PROJECT, root, { recursive: true, filter: (path) => !LEAVE_OUT.includes(basename(path)) });
   return root;
 }
@@ -215,7 +215,7 @@ function addScript(root, { code, on = true }) {
   editScripts(root, (scripts) => ({ ...scripts, eager: { on } }));
 }
 
-test('a script that covers the idle face as soon as deskbuddy starts is caught, even when switched off', async () => {
+test('a script that covers the idle face as soon as tictac buddy starts is caught, even when switched off', async () => {
   const failed = await afterMistake((root) => addScript(root, {
     on: false,
     code: "export function start({ send }) {\n  send('working', { text: 'busy' });\n  return () => {};\n}\n",
@@ -225,14 +225,14 @@ test('a script that covers the idle face as soon as deskbuddy starts is caught, 
   assert.match(failed['starts-and-rests-on-idle'][0].problem, /the working face with "Working: busy"/);
 });
 
-test('a script that says hello for a few seconds when deskbuddy starts is fine', async () => {
+test('a script that says hello for a few seconds when tictac buddy starts is fine', async () => {
   const failed = await afterMistake((root) => addScript(root, {
     code: "export function start({ send }) {\n  send('done', { text: 'hello' });\n  return () => {};\n}\n",
   }));
   assert.deepEqual(failed, {});
 });
 
-test('deskbuddy is checked at 10:00, so the check does not depend on the time of day', async () => {
+test('the program is checked at 10:00, so the check does not depend on the time of day', async () => {
   const failed = await afterMistake((root) => addScript(root, {
     code: "export function start({ send }) {\n  if (new Date().getHours() !== 10) send('working');\n  return () => {};\n}\n",
   }));
@@ -248,10 +248,10 @@ test('a script with an error when a request fails is caught, because the check r
   assert.equal(failed['starts-and-rests-on-idle'][0].where, 'scripts/eager.js');
 });
 
-test('deskbuddy that cannot start is caught, with its own error', async () => {
-  const failed = await afterMistake((root) => replaceInFile(root, 'src/run-deskbuddy.js', 'buddy.start();', 'buddy.begin();'));
+test('a tictac buddy that cannot start is caught, with its own error', async () => {
+  const failed = await afterMistake((root) => replaceInFile(root, 'src/run-tictac-buddy.js', 'buddy.start();', 'buddy.begin();'));
   assert.deepEqual(Object.keys(failed), ['starts-and-rests-on-idle']);
-  assert.match(failed['starts-and-rests-on-idle'][0].problem, /stopped by itself: deskbuddy: buddy\.begin is not a function/);
+  assert.match(failed['starts-and-rests-on-idle'][0].problem, /stopped by itself: tictac buddy: buddy\.begin is not a function/);
 });
 
 test('a script that breaks when the button is pressed, or a minute in, is caught', async () => {
@@ -279,7 +279,7 @@ test('a settings.json from before, with a long hold, is told to delete those lin
   assert.match(failed['starts-and-rests-on-idle'][0].problem, /"longHold" and "longHoldAfterSeconds", which do nothing\. Delete those 2 lines/);
 });
 
-test('the rule that runs deskbuddy waits while another rule fails', async () => {
+test('the rule that runs tictac buddy waits while another rule fails', async () => {
   const results = await (async () => {
     const root = copyOfProject();
     try {

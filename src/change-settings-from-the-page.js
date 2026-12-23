@@ -8,7 +8,7 @@ import { inPageWords } from './problem-in-settings.js';
  * change is refused in the script's own words, nothing is saved, and the
  * script keeps running as it was. Changes are made one at a time.
  *   root              the project folder
- *   checkEverything   gives the settings as deskbuddy uses them, or throws what is wrong
+ *   checkEverything   gives the settings as tictac buddy uses them, or throws what is wrong
  *   scripts           the script runner
  *   getSettingsInUse  the settings in use now
  *   use(checked)      uses settings that passed

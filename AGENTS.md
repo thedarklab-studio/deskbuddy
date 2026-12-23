@@ -1,6 +1,6 @@
 # For coding agents
 
-You are extending deskbuddy. Read this file first; it is the whole map.
+You are extending tictac buddy. Read this file first; it is the whole map.
 
 ## Before you build: ask
 
@@ -19,40 +19,40 @@ sentence what you will build, then build it.
 
 ## To set it up for a person
 
-Do this when the person asks you to set deskbuddy up, to start it, or says
-their desk buddy shows nothing. They do not use a terminal: you run every
+Do this when the person asks you to set tictac buddy up, to start it, or says
+their tictac buddy shows nothing. They do not use a terminal: you run every
 command, and you tell them what happened in plain words.
 
 1. **Node.** Run `node -v`. It must say `v18.3` or higher. If Node is
    missing or older, tell the person and ask before you install anything.
-2. **The folder.** If deskbuddy is not on this computer yet, download
-   `https://github.com/thedarklab-studio/deskbuddy` into a folder named
-   `deskbuddy` in the person's Documents, or where they say. Work in that
+2. **The folder.** If tictac buddy is not on this computer yet, download
+   `https://github.com/thedarklab-studio/tictac-buddy` into a folder named
+   `tictac-buddy` in the person's Documents, or where they say. Work in that
    folder from then on.
 3. **Is it running already?** Ask `http://localhost:4747/state`. If it
-   answers, deskbuddy is running: never start a second one, because only
-   one program can talk to the desk buddy at a time.
-4. **Start it.** `node bin/deskbuddy.js start`. It runs until it is
+   answers, the program is running: never start a second one, because only
+   one program can talk to the tictac buddy at a time.
+4. **Start it.** `node bin/tictac-buddy.js start`. It runs until it is
    stopped, so start it in a way that keeps it running after you are done
    and does not hold up your own work.
-5. **Check the desk buddy.** `http://localhost:4747/state` says whether it
+5. **Check the tictac buddy.** `http://localhost:4747/state` says whether it
    is connected. When it is not, read the last lines of
-   `logs/deskbuddy.log`:
+   `logs/tictac-buddy.log`:
 
    | The log says | What it means | What to do |
    |---|---|---|
    | `found  port=...` | It is connected | Nothing. Tell the person |
-   | nothing about a port | No desk buddy is plugged in | Ask the person to plug in the USB cable. A charge-only cable does not work |
-   | `not-the-board ... why=cannot-open` | Something else holds the port | Ask the person to close the install page at thedarklab.studio in their browser. Look for a second deskbuddy and stop it |
+   | nothing about a port | No tictac buddy is plugged in | Ask the person to plug in the USB cable. A charge-only cable does not work |
+   | `not-the-board ... why=cannot-open` | Something else holds the port | Ask the person to close the install page at thedarklab.studio in their browser. Look for a second copy of this program and stop it |
    | `screen-did-not-answer` | The board runs but cannot reach its screen | Ask the person to push the four screen wires fully on, then unplug and replug the USB cable |
    | `pictures-not-confirmed` | The same: the screen is not drawing | The same |
 
-   A desk buddy that was never set up has no deskbuddy on it yet. The
+   A board that was never set up has no tictac buddy on it yet. The
    person puts it on with the install button at
    `https://thedarklab.studio/deskbuddy`, in Chrome or Edge. You cannot do
    that step for them.
 6. **Tell the person**, in two or three sentences: that it is running,
-   whether the desk buddy is connected, and that
+   whether the tictac buddy is connected, and that
    `http://localhost:4747` shows the face and every setting.
 
 Setting it up never needs a change to `src/`, `harness/` or `test/`.
@@ -79,7 +79,7 @@ for a change, tell them which test and why.
 | `faces/<pack>/<name>.json` | One face |
 | `icons/<name>.json` | One icon, 11 x 11 |
 | `secrets.json` | Keys and passwords only. Git ignores it |
-| `logs/deskbuddy.log` | What happened with the desk buddy over USB. Git ignores it |
+| `logs/tictac-buddy.log` | What happened with the tictac buddy over USB. Git ignores it |
 | `other-programs/<name>/` | Files another program runs to tell the buddy what it is doing |
 | `src/`, `bin/` | The buddy itself |
 | `harness/`, `test/` | The check and the tests |
@@ -229,7 +229,7 @@ fills up, a graph.
 the button do something new, write a script that uses
 `whenButtonIsPressed` and set a press to its name. Pick a press that is
 set to `"nothing"`, so what the person already has keeps working.
-Try it with `node bin/deskbuddy.js press` (add `--held 2` to hold it,
+Try it with `node bin/tictac-buddy.js press` (add `--held 2` to hold it,
 `--twice` for a double press).
 
 For anything else, such as one thing after 5 seconds and another after
@@ -248,22 +248,22 @@ For anything else, such as one thing after 5 seconds and another after
 ## Another program
 
 A program that can run a command when things happen (a coding agent, a
-build) tells the buddy itself: `node bin/deskbuddy.js send <event> --quiet`,
+build) tells the buddy itself: `node bin/tictac-buddy.js send <event> --quiet`,
 or `POST http://127.0.0.1:4747/event` with `{"event": "<event>"}`. Put what
 it needs in `other-programs/<name>/` with a README. Use the events
 `working`, `needs-you` and `done`.
 
-## The desk buddy over USB
+## The tictac buddy over USB
 
-deskbuddy finds the desk buddy by itself and shows every face on it. A
+The program finds the tictac buddy by itself and shows every face on it. A
 script never talks to it: it sends events, as always. The terminal and the
 page say `No device found. Is the USB cable plugged in?` or
-`Connected to the desk buddy on <port>`. What happened with it is in
-`logs/deskbuddy.log`, which never passes 1 MB (the one before it is
-`logs/deskbuddy.log.1`). Read it when the person says the desk buddy shows
+`Connected to your tictac buddy on <port>`. What happened with it is in
+`logs/tictac-buddy.log`, which never passes 1 MB (the one before it is
+`logs/tictac-buddy.log.1`). Read it when the person says the tictac buddy shows
 nothing.
 
-If Problems says the desk buddy:
+If Problems says the tictac buddy:
 
 - **is not confirming the pictures it is sent**: it answers but draws
   nothing. Tell the person to check the four wires of the screen, then
@@ -278,14 +278,14 @@ If Problems says the desk buddy:
   belongs in a script or in `other-programs/`.
 - A key, token or password goes in `secrets.json`, in the same place it
   would have in `settings.json`. The script reads it from `settings`.
-- deskbuddy only listens on this computer. If the person asks to open it
+- Tictac buddy only listens on this computer. If the person asks to open it
   to the network, tell them the check refuses it and leave it.
 
 ## Before you finish
 
 - `node harness/check.js` ends with "All good".
 - The page at `http://localhost:4747` shows the change, with nothing under
-  Problems. A running deskbuddy loads what you edit by itself: settings, a
+  Problems. A running tictac buddy loads what you edit by itself: settings, a
   script, a face, an icon. If it is not running, start it with
-  `node bin/deskbuddy.js start`. If it says deskbuddy is already running,
+  `node bin/tictac-buddy.js start`. If it says tictac buddy is already running,
   leave that one running: it is the person's.

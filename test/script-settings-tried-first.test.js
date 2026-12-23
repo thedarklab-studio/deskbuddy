@@ -25,7 +25,7 @@ const TIMER = `export function start({ settings, send, whenButtonIsPressed }) {
 }`;
 
 function aProject(t, settings) {
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-tried-first-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-tried-first-'));
   writeFileSync(join(folder, 'settings.json'), JSON.stringify(settings));
   writeFileSync(join(folder, 'timer.js'), TIMER);
   const said = [];

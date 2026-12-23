@@ -7,8 +7,8 @@ const ABOUT = [
   [/^The button$/, 'button'],
   [/^What you edited$/, 'edited-files'],
   [/^store\.json$/, 'store'],
-  [/^deskbuddy$/, 'deskbuddy'],
-  [/^The desk buddy$/, 'device'],
+  [/^Tictac buddy$/, 'tictac-buddy'],
+  [/^Your tictac buddy$/, 'device'],
   [/^The log file$/, 'log-file'],
 ];
 

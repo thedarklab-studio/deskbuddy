@@ -49,7 +49,7 @@ test('a face pack replaces the faces it has and keeps the default for the rest',
   const { tmpdir } = await import('node:os');
   const { join } = await import('node:path');
   const { loadFacePack } = await import('../src/load-faces.js');
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-faces-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-faces-'));
   const write = (pack, name, description) => {
     mkdirSync(join(folder, pack), { recursive: true });
     writeFileSync(join(folder, pack, `${name}.json`), JSON.stringify({ description, frames: [{ shapes: [{ rect: [0, 0, 1, 1] }] }] }));

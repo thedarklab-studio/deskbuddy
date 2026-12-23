@@ -6,7 +6,7 @@ import { escapeForPage } from './settings-page.js';
 export const PREVIEW_PAGE_SENDER = 'the preview page';
 
 const page = (events, icons, settingsPage) => `<!doctype html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>deskbuddy</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tictac buddy</title>
 <style>
   * { box-sizing: border-box; }
   body { background: #131316; color: #e8e8ea; font: 15px/1.45 system-ui, sans-serif; margin: 0; padding: 32px 24px 80px; }
@@ -95,7 +95,7 @@ ${settingsPage}
     drawing.putImageData(image, 0, 0);
     label.textContent = 'Showing: ' + face + (text ? ' · ' + text : '');
   };
-  source.onerror = () => { label.textContent = 'deskbuddy stopped. Start it again and reload this page.'; };
+  source.onerror = () => { label.textContent = 'Tictac buddy stopped. Start it again and reload this page.'; };
   const theButton = document.getElementById('the-button');
   let pressedAt = 0;
   theButton.onmousedown = () => { pressedAt = Date.now(); };

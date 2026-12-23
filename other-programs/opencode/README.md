@@ -16,24 +16,24 @@ Mac or Linux:
 
 ```
 mkdir -p ~/.config/opencode/plugin
-cp other-programs/opencode/deskbuddy.js ~/.config/opencode/plugin/
+cp other-programs/opencode/tictac-buddy.js ~/.config/opencode/plugin/
 ```
 
 Windows (PowerShell):
 
 ```
 mkdir -Force $HOME\.config\opencode\plugin
-copy other-programs\opencode\deskbuddy.js $HOME\.config\opencode\plugin\
+copy other-programs\opencode\tictac-buddy.js $HOME\.config\opencode\plugin\
 ```
 
-Start deskbuddy, then start OpenCode and ask it something.
+Start tictac buddy, then start OpenCode and ask it something.
 
 To use it in one project only, copy the file to `.opencode/plugin/` inside
 that project instead.
 
 ## Switch it off
 
-Delete `deskbuddy.js` from that folder.
+Delete `tictac-buddy.js` from that folder.
 
 ## Which OpenCode this is for
 

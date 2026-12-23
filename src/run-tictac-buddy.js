@@ -46,24 +46,24 @@ function startWatching(root, whenEdited, print) {
   try {
     return watchForEdits(root, { files: ['settings.json', 'secrets.json'], folders: ['scripts', 'faces', 'icons'] }, whenEdited);
   } catch (error) {
-    print(`cannot notice files you edit while it runs (${error.message}). Stop and start deskbuddy after you edit one.`);
+    print(`cannot notice files you edit while it runs (${error.message}). Stop and start tictac buddy after you edit one.`);
     return () => {};
   }
 }
 
 export const loadEverything = (root) => checkEverything(root, loadSettings(root));
 
-/** Run deskbuddy until Ctrl+C. A setting changed on the page is checked, saved and used straight away: nothing else stops or starts again. */
-export async function runDeskbuddy(root) {
-  const print = (text) => console.error(`deskbuddy: ${text}`);
+/** Run tictac buddy until Ctrl+C. A setting changed on the page is checked, saved and used straight away: nothing else stops or starts again. */
+export async function runTictacBuddy(root) {
+  const print = (text) => console.error(`tictac buddy: ${text}`);
   const clock = createRealClock();
   const logFile = createLogFile({
     folder: join(root, 'logs'),
-    whenItCannotWrite: (code) => problems.add(THE_LOG_FILE, `logs/deskbuddy.log cannot be written (${code}), so deskbuddy carries on without its log.`),
+    whenItCannotWrite: (code) => problems.add(THE_LOG_FILE, `logs/tictac-buddy.log cannot be written (${code}), so tictac buddy carries on without its log.`),
   });
   const log = createCappedLog({ file: logFile, clock });
   const problems = createProblemList(print, writeProblemsInTheLog(log));
-  const noteAnErrorInDeskbuddyItself = (error) => problems.add('deskbuddy', `had an error: ${String(error?.stack ?? error).split('\n').slice(0, 2).join(' ')}`);
+  const noteAnErrorInTictacBuddyItself = (error) => problems.add('Tictac buddy', `had an error: ${String(error?.stack ?? error).split('\n').slice(0, 2).join(' ')}`);
   let now = loadEverything(root);
   const preview = createBrowserPreview({
     getEvents: () => [...now.events.keys()],
@@ -117,7 +117,7 @@ export async function runDeskbuddy(root) {
     try {
       now = loadEverything(root);
     } catch (error) {
-      problems.add(WHAT_YOU_EDITED, `cannot be used, so deskbuddy keeps what it had. ${error.message}`);
+      problems.add(WHAT_YOU_EDITED, `cannot be used, so tictac buddy keeps what it had. ${error.message}`);
       return;
     }
     problems.solved(WHAT_YOU_EDITED);
@@ -136,7 +136,7 @@ export async function runDeskbuddy(root) {
     server = await startLocalServer({ buddy, port: DEFAULT_PORT, preview, changeSetting, pressButton, getProblems: problems.list, getDeviceStatus: deviceLink.status });
   } catch (error) {
     if (error.code !== 'EADDRINUSE') throw error;
-    console.error(`deskbuddy is already running: open http://localhost:${DEFAULT_PORT} and use that one. Leave it running. To test a change, run: node harness/check.js (it runs its own copy).`);
+    console.error(`Tictac buddy is already running: open http://localhost:${DEFAULT_PORT} and use that one. Leave it running. To test a change, run: node harness/check.js (it runs its own copy).`);
     return 1;
   }
   try {
@@ -151,9 +151,9 @@ export async function runDeskbuddy(root) {
     throw error;
   }
   const stopWatching = startWatching(root, useWhatWasEditedByHand, print);
-  process.on('uncaughtException', noteAnErrorInDeskbuddyItself);
-  process.on('unhandledRejection', noteAnErrorInDeskbuddyItself);
-  console.log(`deskbuddy is running. Open http://localhost:${DEFAULT_PORT} to see the face and change settings.`);
+  process.on('uncaughtException', noteAnErrorInTictacBuddyItself);
+  process.on('unhandledRejection', noteAnErrorInTictacBuddyItself);
+  console.log(`Tictac buddy is running. Open http://localhost:${DEFAULT_PORT} to see the face and change settings.`);
   console.log(`${deviceLink.status().text} Press Ctrl+C to stop.`);
   if (scripts.namesRunning().length) console.log(`Scripts running: ${scripts.namesRunning().join(', ')}. Switch them off on the preview page or in settings.json.`);
 

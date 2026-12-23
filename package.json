@@ -1,10 +1,10 @@
 {
-  "name": "deskbuddy",
+  "name": "tictac-buddy",
   "version": "0.1.0",
-  "description": "An open source desk buddy that is easy to extend and customize.",
+  "description": "An open source buddy for your desk that is easy to extend and customize.",
   "type": "module",
   "bin": {
-    "deskbuddy": "bin/deskbuddy.js"
+    "tictac-buddy": "bin/tictac-buddy.js"
   },
   "engines": {
     "node": ">=18.3"

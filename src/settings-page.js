@@ -176,7 +176,7 @@ export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choic
   };
   const drawLastLog = (lastLog) => (lastLog ? `<p class="last-log">Said at ${lastLog.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}: ${escapeForPage(lastLog.text)}</p>` : '');
   const drawScript = (name) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(name))}</h3>${drawLastLog(lastLogs[name])}${boxesIn('scripts', name).map(draw).join('')}</div>`;
-  const drawOtherProgram = (name) => `<h3>${escapeForPage(nameInPlainWords(name))}</h3><p class="about">This one tells deskbuddy what it is doing. You switch it on over there, not here: the steps are in other-programs/${escapeForPage(name)}/README.md.</p>`;
+  const drawOtherProgram = (name) => `<h3>${escapeForPage(nameInPlainWords(name))}</h3><p class="about">This one tells tictac buddy what it is doing. You switch it on over there, not here: the steps are in other-programs/${escapeForPage(name)}/README.md.</p>`;
   const section = (title, about, content) => (content ? `<h2>${title}</h2>${about ? `<p class="about">${about}</p>` : ''}\n${content}` : '');
   return `<section id="settings"><h2>Settings</h2>
 <p id="settings-note">Change a value and it is saved in settings.json and used straight away.</p>
@@ -184,7 +184,7 @@ ${problems.length ? `<ul id="problems">${problems.map(({ about, text }) => `<li>
 ${groups.map(drawGroup).join('\n')}
 ${section('Button', 'What each press starts.', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '')}
 ${section('Events', 'How each event looks. Open one to change it.', namesIn('events').map(drawEvent).join(''))}
-${section('Scripts', 'What deskbuddy does by itself.', namesIn('scripts').map(drawScript).join('\n'))}
+${section('Scripts', 'What tictac buddy does by itself.', namesIn('scripts').map(drawScript).join('\n'))}
 ${section('Other programs', '', otherPrograms.map(drawOtherProgram).join('\n'))}
 </section><p id="settings-saved" role="status"></p><script>${SCRIPT_FOR_THE_PAGE}</script>`;
 }

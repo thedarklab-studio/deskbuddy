@@ -29,7 +29,7 @@ ICON_NAME = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 def read_logo(where):
     """The logo's SVG, from a web address or a file."""
     if where.startswith(('https://', 'http://')):
-        request = urllib.request.Request(where, headers={'User-Agent': 'deskbuddy-logo-to-icon'})
+        request = urllib.request.Request(where, headers={'User-Agent': 'tictac-buddy-logo-to-icon'})
         with urllib.request.urlopen(request, timeout=30) as answer:
             return answer.read()
     with open(where, 'rb') as file:

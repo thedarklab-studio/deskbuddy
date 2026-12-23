@@ -8,7 +8,7 @@ const COMMENT_OR_TEXT = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\\n])*'|"(?:\\.
 
 const withoutCommentsAndText = (lines) => lines.join('\n').replace(COMMENT_OR_TEXT, (found) => found.replace(/[^\n]/g, ' ')).split('\n');
 
-const FIX_IMPORT = 'The device core uses only its own files, so its tests can run it with pretend ports. Take what it needs from a port: the caller passes it in, and run-deskbuddy.js gives it the adapter.';
+const FIX_IMPORT = 'The device core uses only its own files, so its tests can run it with pretend ports. Take what it needs from a port: the caller passes it in, and run-tictac-buddy.js gives it the adapter.';
 const FIX_USE = 'Time, timers and the log come into the device core through its ports: use the clock it was given (clock.now(), clock.startTimer()) and the log it was given. See src/device/ports/.';
 
 export const rule = {

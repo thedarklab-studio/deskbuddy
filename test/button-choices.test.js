@@ -11,7 +11,7 @@ import { drawSettingsPage } from '../src/settings-page.js';
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 test('the runner says, for each script that runs, whether it uses the button', async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-button-choices-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-button-choices-'));
   writeFileSync(join(folder, 'listener.js'), 'export function start({ whenButtonIsPressed }) { whenButtonIsPressed(() => {}); }');
   writeFileSync(join(folder, 'quiet.js'), 'export function start() {}');
   writeFileSync(join(folder, 'off.js'), 'export function start({ whenButtonIsPressed }) { whenButtonIsPressed(() => {}); }');

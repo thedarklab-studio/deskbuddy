@@ -45,7 +45,7 @@ function listener() {
 }
 
 test('it lists the USB serial ports a board shows up as, and nothing else', () => {
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-dev-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-dev-'));
   try {
     for (const name of ['cu.usbmodem1101', 'tty.usbmodem1101', 'cu.Bluetooth-Incoming-Port', 'ttyACM0', 'ttyS0', 'ttyUSB0']) writeFileSync(join(folder, name), '');
     assert.deepEqual(createSerialPortsOnMacAndLinux({ platform: 'darwin', devFolder: folder }).listPortsThatMightBeTheBoard(), [join(folder, 'cu.usbmodem1101')]);

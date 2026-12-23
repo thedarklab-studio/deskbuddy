@@ -7,7 +7,7 @@ import { layOver, loadSettings } from '../src/load-settings.js';
 
 /** Load settings from a folder holding these files, then remove the folder. */
 function loadSettingsFrom(files) {
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-settings-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-settings-'));
   try {
     for (const [name, content] of Object.entries(files)) writeFileSync(join(folder, name), typeof content === 'string' ? content : JSON.stringify(content));
     return loadSettings(folder);

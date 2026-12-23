@@ -15,11 +15,11 @@ const A_COM_PORT = /^COM\d{1,3}$/i;
 const LIST_TIME_LIMIT_MS = 3000;
 const OPEN_TIME_LIMIT_MS = 15000;
 const MOST_BYTES_WAITING_TO_GO = 4096;
-const SAYS_OPEN = 'deskbuddy-port-open';
-const SAYS_FAILED = 'deskbuddy-port-failed';
+const SAYS_OPEN = 'tictac-buddy-port-open';
+const SAYS_FAILED = 'tictac-buddy-port-failed';
 const CARRIER_DROPPED = 3;
-// The helpers run in the Windows folder, not in deskbuddy's: on Windows a folder that
-// a running program started in cannot be deleted, and a helper may outlive deskbuddy
+// The helpers run in the Windows folder, not in tictac buddy's: on Windows a folder that
+// a running program started in cannot be deleted, and a helper may outlive tictac buddy
 // by a moment.
 const AWAY_FROM_THE_PROGRAM = process.env.SystemRoot;
 
@@ -31,7 +31,7 @@ const HELPER = `
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 try {
-  $port = New-Object System.IO.Ports.SerialPort $env:DESKBUDDY_PORT, 115200, 'None', 8, 'One'
+  $port = New-Object System.IO.Ports.SerialPort $env:TICTACBUDDY_PORT, 115200, 'None', 8, 'One'
   $port.Handshake = 'None'; $port.DtrEnable = $true; $port.RtsEnable = $true
   $port.ReadTimeout = -1; $port.WriteTimeout = 500
   $port.Open()
@@ -100,7 +100,7 @@ function aPortThrough(helper, tellTheLink) {
 
 function startTheHelper(path, tellTheLink) {
   return new Promise((resolve, reject) => {
-    const helper = spawn('powershell.exe', HELPER_ARGUMENTS, { cwd: AWAY_FROM_THE_PROGRAM, env: { ...process.env, DESKBUDDY_PORT: path }, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+    const helper = spawn('powershell.exe', HELPER_ARGUMENTS, { cwd: AWAY_FROM_THE_PROGRAM, env: { ...process.env, TICTACBUDDY_PORT: path }, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let said = '';
     let waiting = true;
     const fail = (why) => {
@@ -108,7 +108,7 @@ function startTheHelper(path, tellTheLink) {
       waiting = false;
       clearTimeout(timeLimit);
       helper.kill();
-      reject(new Error(`deskbuddy could not open ${path}: ${why}`));
+      reject(new Error(`Tictac buddy could not open ${path}: ${why}`));
     };
     const timeLimit = setTimeout(() => fail('it did not open in time'), OPEN_TIME_LIMIT_MS);
     helper.on('error', (error) => fail(error.message));
@@ -136,7 +136,7 @@ export function createSerialPortsOnWindows({ readTheSerialPortList = readTheSeri
       }
     },
     async openPort(path, tellTheLink) {
-      if (!A_COM_PORT.test(path)) throw new Error(`deskbuddy could not open ${path}: it is not a COM port name like COM3.`);
+      if (!A_COM_PORT.test(path)) throw new Error(`Tictac buddy could not open ${path}: it is not a COM port name like COM3.`);
       return startTheHelper(path.toUpperCase(), tellTheLink);
     },
   };

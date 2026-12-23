@@ -55,12 +55,12 @@ function readJsonBody(request) {
  *   POST /event     {"event": "working", "text": "...", "icon": "...", "source": "..."}
  *   POST /button    {"heldSeconds": 0}, with "twice": true for a double press
  *   POST /settings  {"path": ["scripts", "focus-timer", "focusMinutes"], "value": 25}, or {"changes": [{path, value}, ...]} to change several together
- *   GET  /state     what is showing (with "bigText" while big text fills the screen), whether it is resting, what is wrong, and with getDeviceStatus whether the desk buddy is connected
+ *   GET  /state     what is showing (with "bigText" while big text fills the screen), whether it is resting, what is wrong, and with getDeviceStatus whether the tictac buddy on the desk is connected
  *   GET  /          the preview page
  */
 export function startLocalServer({ buddy, port = DEFAULT_PORT, preview = null, changeSetting = null, pressButton = null, getProblems = () => [], getDeviceStatus = null }) {
   const answer = async (request, response) => {
-    if (comesFromAnotherWebsite(request)) return reply(response, 403, { ok: false, message: 'deskbuddy only takes requests from this computer.' });
+    if (comesFromAnotherWebsite(request)) return reply(response, 403, { ok: false, message: 'Tictac buddy only takes requests from this computer.' });
     if (request.method === 'GET' && request.url === '/state') {
       return reply(response, 200, { ...buddy.whatIsShowing(), ...bigTextIfAny(buddy), resting: buddy.isResting(), problems: getProblems(), ...(getDeviceStatus ? { device: getDeviceStatus() } : {}) });
     }
@@ -86,8 +86,8 @@ export function startLocalServer({ buddy, port = DEFAULT_PORT, preview = null, c
   };
   const server = createServer((request, response) => {
     answer(request, response).catch((error) => {
-      console.error('deskbuddy: request failed:', error);
-      if (!response.headersSent) reply(response, 500, { ok: false, message: 'Something went wrong inside deskbuddy. See its window for details.' });
+      console.error('tictac buddy: request failed:', error);
+      if (!response.headersSent) reply(response, 500, { ok: false, message: 'Something went wrong inside tictac buddy. See its window for details.' });
       else response.end();
     });
   });

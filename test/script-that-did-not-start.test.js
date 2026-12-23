@@ -28,7 +28,7 @@ const CHECKS_ITS_SETTINGS_LATER = `export async function start({ settings, whenB
 }`;
 
 test('a script whose start() fails is not running, and its problem says so', async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-did-not-start-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-did-not-start-'));
   writeFileSync(join(folder, 'timer.js'), CHECKS_ITS_SETTINGS);
   writeFileSync(join(folder, 'slow-timer.js'), CHECKS_ITS_SETTINGS_LATER);
   const problems = createProblemList();

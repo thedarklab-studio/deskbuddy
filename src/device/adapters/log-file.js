@@ -1,4 +1,4 @@
-// The device log's file: logs/deskbuddy.log, and logs/deskbuddy.log.1 before it.
+// The device log's file: logs/tictac-buddy.log, and logs/tictac-buddy.log.1 before it.
 import { appendFileSync, mkdirSync, renameSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -7,7 +7,7 @@ import { join } from 'node:path';
  * throws: whenItCannotWrite(code) is called the first time, with the error's code.
  */
 export function createLogFile({ folder, whenItCannotWrite }) {
-  const current = join(folder, 'deskbuddy.log');
+  const current = join(folder, 'tictac-buddy.log');
   const before = `${current}.1`;
   let toldAlready = false;
   const cannotWrite = (error) => {

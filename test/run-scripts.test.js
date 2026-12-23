@@ -18,7 +18,7 @@ async function until(isTrue, what) {
 }
 
 function folderWith(scripts) {
-  const folder = mkdtempSync(join(tmpdir(), 'deskbuddy-scripts-'));
+  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-scripts-'));
   for (const [name, code] of Object.entries(scripts)) writeFileSync(join(folder, `${name}.js`), code);
   return folder;
 }
@@ -221,7 +221,7 @@ test('the problem list keeps the newest problem about each thing, until it is so
 });
 
 test('the store remembers values between runs', () => {
-  const file = join(mkdtempSync(join(tmpdir(), 'deskbuddy-store-')), 'store.json');
+  const file = join(mkdtempSync(join(tmpdir(), 'tictac-buddy-store-')), 'store.json');
   const store = createStore(file);
   store.set('a', 1);
   store.set('b', 'two');
@@ -230,7 +230,7 @@ test('the store remembers values between runs', () => {
 });
 
 test('a store file that cannot be read is set aside and reported, never silently emptied', () => {
-  const file = join(mkdtempSync(join(tmpdir(), 'deskbuddy-store-')), 'store.json');
+  const file = join(mkdtempSync(join(tmpdir(), 'tictac-buddy-store-')), 'store.json');
   writeFileSync(file, '{"streak": 41');
   const told = [];
   const store = createStore(file, (text) => told.push(text));

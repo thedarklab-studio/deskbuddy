@@ -11,7 +11,7 @@ Makes the face follow Claude Code.
 | finishes its turn | `done` | done |
 | has been waiting for you for a minute | `done` | done |
 
-## Switch it on
+## Connect it
 
 Claude Code can run a command at set moments. These are called hooks.
 
@@ -48,4 +48,16 @@ prompt follows the documented hook and has not been seen in a test yet.
 
 ## Switch it off
 
-Remove those entries from `~/.claude/settings.json`.
+On the page at http://localhost:4747, switch Claude off under Other programs.
+Or change its line under `"otherPrograms"` in `settings.json` to
+`"claude": { "on": false }`.
+
+If the page has no switch for it, your `settings.json` is from before the
+switches. Add this next to `"scripts"`, or only the line for `"claude"` if
+`"otherPrograms"` is already there:
+
+```json
+"otherPrograms": { "claude": { "on": false } }
+```
+
+To disconnect it for good, remove those entries from `~/.claude/settings.json`.

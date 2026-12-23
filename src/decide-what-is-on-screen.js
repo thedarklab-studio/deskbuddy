@@ -4,6 +4,7 @@ import { drawBottomLine, makeTextSafeForScreen, textNeedsToScroll } from './draw
 import { drawTopRow, howManyFitInTheTopRow } from './draw-top-row.js';
 import { drawBigText, drawPictureInTheMiddle, whatIsWrongWithAPicture } from './draw-what-a-script-sent.js';
 import { sayWhatAnEventDid } from './say-what-an-event-did.js';
+import { answerWhenSwitchedOff, nameOfTheProgram } from './other-programs.js';
 
 export const IDLE = 'idle';
 export const BIG_TEXT = 'big text';
@@ -39,7 +40,7 @@ function bottomLineOf(look, text) {
  * A source takes everything it holds away by sending "idle".
  */
 export class Buddy {
-  #faces; #events; #icons; #displays;
+  #faces; #events; #icons; #switchedOffPrograms; #displays;
   #held = new Map();
   #showing = NOTHING_SHOWING;
   #topRow = [];
@@ -52,16 +53,17 @@ export class Buddy {
   #scrollTimer = null;
   #turnTimer = null;
 
-  constructor({ faces, events, displays, icons = new Map() }) {
+  constructor({ faces, events, displays, icons = new Map(), switchedOffPrograms = new Set() }) {
     this.#displays = displays;
-    this.#use({ faces, events, icons });
+    this.#use({ faces, events, icons, switchedOffPrograms });
   }
 
-  #use({ faces, events, icons }) {
+  #use({ faces, events, icons, switchedOffPrograms = new Set() }) {
     if (!faces.has(IDLE)) throw new Error(`There must be a face called "${IDLE}" (${IDLE}.json in the face pack).`);
     this.#faces = faces;
     this.#events = events;
     this.#icons = icons;
+    this.#switchedOffPrograms = switchedOffPrograms;
   }
 
   start() { this.#restartAnimation(); }
@@ -70,7 +72,7 @@ export class Buddy {
     this.#use(settings);
     for (const [key, held] of this.#held) {
       const look = this.#events.get(held.event);
-      if (!look || key !== this.#keyFor(look, held.source, held.event)) this.#forget(key);
+      if (!look || key !== this.#keyFor(look, held.source, held.event) || this.#switchedOffPrograms.has(held.program)) this.#forget(key);
     }
     this.#decideAgain({ drawEvenIfNothingChanged: true });
   }
@@ -96,6 +98,8 @@ export class Buddy {
   whenSomethingHappens(listener) { this.#listeners.push(listener); }
 
   handleEvent(event, { text = '', icon = '', source = '', fromAScript = false, picture = null } = {}) {
+    const program = fromAScript ? null : nameOfTheProgram(source, icon);
+    if (this.#switchedOffPrograms.has(program)) return { ok: true, answer: answerWhenSwitchedOff(program) };
     const from = source || icon || NO_SOURCE_GIVEN;
     if (event === IDLE) {
       for (const [key, held] of this.#held) if (held.source === from) this.#forget(key);
@@ -117,7 +121,7 @@ export class Buddy {
     const seconds = look.seconds ?? (fromAScript ? null : FORGET_A_SILENT_PROGRAM_AFTER_SECONDS);
     const forgetIt = () => { this.#forget(key); this.#decideAgain(); };
     this.#held.set(key, {
-      source: from, event, picture, order,
+      source: from, program, event, picture, order,
       text: makeTextSafeForScreen(text),
       icon: look.icon ?? (this.#icons.has(icon) ? icon : ''),
       timer: seconds === null ? null : setTimeout(forgetIt, Math.min(seconds * 1000, LONGEST_TIMER_MS)),

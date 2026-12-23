@@ -49,7 +49,7 @@ command, and you tell them what happened in plain words.
 
    A board that was never set up has no tictac buddy on it yet. The
    person puts it on with the install button at
-   `https://thedarklab.studio/deskbuddy`, in Chrome or Edge. You cannot do
+   `https://thedarklab.studio/tictacbuddy`, in Chrome or Edge. You cannot do
    that step for them.
 6. **Tell the person**, in two or three sentences: that it is running,
    whether the tictac buddy is connected, and that
@@ -74,7 +74,7 @@ for a change, tell them which test and why.
 
 | Path | What it is |
 |---|---|
-| `settings.json` | The one place that says everything: the face pack, the button, every event and how it looks, every script and its values |
+| `settings.json` | The one place that says everything: the face pack, the button, every event and how it looks, every script and its values, a switch for every other program |
 | `scripts/<name>.js` | One thing the buddy does by itself |
 | `faces/<pack>/<name>.json` | One face |
 | `icons/<name>.json` | One icon, 11 x 11 |
@@ -241,9 +241,31 @@ For anything else, such as one thing after 5 seconds and another after
   64. The only shape is `{"rect": [x, y, w, h]}` with optional `"round"`
   and `"erase": true`. See it with `node harness/show-face.js default <name>`.
   New faces go in `faces/default/`; a pack only restyles them.
+- The normal face, the one it shows when nothing happens, is `idle.json` in
+  the pack that `"facePack"` in `settings.json` names: `faces/robot/idle.json`
+  when it says `robot`. To give it a new normal face, change that file.
 - Icon: `icons/<name>.json`, 11 rows of 11 characters, `#` on and `.`
   off. For a real logo never draw your own:
   `python3 tools/logo-to-icon.py <name> https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/<brand>.svg`
+
+## To turn off what another program shows
+
+"Turn off the Claude messages" is one line under `"otherPrograms"` in
+`settings.json`. Change `true` to `false`:
+
+```json
+"claude": { "on": false }
+```
+
+OpenCode is `"opencode"`. `true` turns it on again, from its next message.
+Change nothing else: not the events, not the icon, not the program's own
+settings. If the line is not there, add it: without a line, a program shows.
+If there is no `"otherPrograms"` at all, add the whole group next to
+`"scripts"`, not inside it:
+
+```json
+"otherPrograms": { "claude": { "on": false } }
+```
 
 ## Another program
 
@@ -251,7 +273,10 @@ A program that can run a command when things happen (a coding agent, a
 build) tells the buddy itself: `node bin/tictac-buddy.js send <event> --quiet`,
 or `POST http://127.0.0.1:4747/event` with `{"event": "<event>"}`. Put what
 it needs in `other-programs/<name>/` with a README. Use the events
-`working`, `needs-you` and `done`.
+`working`, `needs-you` and `done`. Send `"source": "<name>"` too, or
+`"<name>:<session>"` when it can run more than once, and add
+`"<name>": { "on": true }` under `"otherPrograms"` in `settings.json`: that
+gives it a switch on the page.
 
 ## The tictac buddy over USB
 

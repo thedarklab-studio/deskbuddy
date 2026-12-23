@@ -60,5 +60,13 @@
       "channelId": "UC8XUYz0CF8GGqpE8SGWs5mw",
       "checkEveryMinutes": 15
     }
+  },
+  "otherPrograms": {
+    "claude": {
+      "on": true
+    },
+    "opencode": {
+      "on": true
+    }
   }
 }

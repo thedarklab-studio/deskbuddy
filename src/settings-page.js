@@ -94,7 +94,7 @@ function drawOneBox(box, choices = {}) {
   return `<label class="setting" data-path="${path}" data-kind="${box.kind}"><span>${escapeForPage(box.label)}${hint}${warning}</span>${input}</label>`;
 }
 
-const SECTIONS_WITH_THEIR_OWN_PLACE = ['button', 'events', 'scripts'];
+const SECTIONS_WITH_THEIR_OWN_PLACE = ['button', 'events', 'scripts', 'otherPrograms'];
 
 const inSeconds = (seconds) => `${seconds} second${seconds === 1 ? '' : 's'}`;
 
@@ -127,6 +127,9 @@ function boxesOfTheButton(boxes, settings, choices) {
     warning: BUTTON_PRESSES.includes(box.path[1]) ? whyThisPressDoesNothing(box.value, settings.scripts, choices) : '',
   }));
 }
+
+/** The folders with the files of a program: "some-tool" has the folder some-tool, or some-tool-app. */
+const foldersOfTheProgram = (name, folders) => folders.filter((folder) => folder === name || folder.startsWith(`${name}-`));
 
 /** The options of the bottom line. An event in the top row alone has no bottom line, so the page hides them for it. */
 const ONLY_WITH_A_FACE = ['label', 'urgent', 'onlyWhenNothingElse', 'icon', 'showIcon'];
@@ -176,7 +179,10 @@ export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choic
   };
   const drawLastLog = (lastLog) => (lastLog ? `<p class="last-log">Said at ${lastLog.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}: ${escapeForPage(lastLog.text)}</p>` : '');
   const drawScript = (name) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(name))}</h3>${drawLastLog(lastLogs[name])}${boxesIn('scripts', name).map(draw).join('')}</div>`;
-  const drawOtherProgram = (name) => `<h3>${escapeForPage(nameInPlainWords(name))}</h3><p class="about">This one tells tictac buddy what it is doing. You switch it on over there, not here: the steps are in other-programs/${escapeForPage(name)}/README.md.</p>`;
+  const stepsToConnect = (folders) => folders.map((folder) => ` The steps to connect it are in other-programs/${escapeForPage(folder)}/README.md.`).join('');
+  const drawOtherProgram = (name) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(name))}</h3><p class="about">Switch it off and nothing it sends shows.${stepsToConnect(foldersOfTheProgram(name, otherPrograms))}</p>${boxesIn('otherPrograms', name).map(draw).join('')}</div>`;
+  const foldersWithoutASwitch = otherPrograms.filter((folder) => !namesIn('otherPrograms').some((name) => foldersOfTheProgram(name, [folder]).length));
+  const drawFolderWithoutASwitch = (folder) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(folder))}</h3><p class="about">It has no switch in settings.json, so what it sends shows.${stepsToConnect([folder])}</p></div>`;
   const section = (title, about, content) => (content ? `<h2>${title}</h2>${about ? `<p class="about">${about}</p>` : ''}\n${content}` : '');
   return `<section id="settings"><h2>Settings</h2>
 <p id="settings-note">Change a value and it is saved in settings.json and used straight away.</p>
@@ -185,6 +191,6 @@ ${groups.map(drawGroup).join('\n')}
 ${section('Button', 'What each press starts.', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '')}
 ${section('Events', 'How each event looks. Open one to change it.', namesIn('events').map(drawEvent).join(''))}
 ${section('Scripts', 'What tictac buddy does by itself.', namesIn('scripts').map(drawScript).join('\n'))}
-${section('Other programs', '', otherPrograms.map(drawOtherProgram).join('\n'))}
+${section('Other programs', 'Programs that tell tictac buddy what they are doing.', [...namesIn('otherPrograms').map(drawOtherProgram), ...foldersWithoutASwitch.map(drawFolderWithoutASwitch)].join('\n'))}
 </section><p id="settings-saved" role="status"></p><script>${SCRIPT_FOR_THE_PAGE}</script>`;
 }

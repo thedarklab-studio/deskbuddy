@@ -6,6 +6,7 @@ import { createTheButtonsAnswers } from './button-answers.js';
 import { problemInSettings } from './problem-in-settings.js';
 import { loadIconsFromFolder } from './load-icons.js';
 import { checkEvents } from './check-events.js';
+import { findSwitchedOffPrograms } from './other-programs.js';
 import { Buddy, IDLE } from './decide-what-is-on-screen.js';
 import { startLocalServer, DEFAULT_PORT } from './local-server.js';
 import { createBrowserPreview } from './browser-preview.js';
@@ -39,7 +40,7 @@ function checkEverything(root, settings) {
   if (!faces.has(IDLE)) throw new Error(`There must be a face called "${IDLE}": faces/${DEFAULT_FACE_PACK}/${IDLE}.json is missing.`);
   const wrongWithTheButton = whatIsWrongWithTheButtonInBothWords(settings.button);
   if (wrongWithTheButton) throw problemInSettings(`settings.json: under "button", ${wrongWithTheButton.forTheFile}`, wrongWithTheButton.onThePage);
-  return { settings, faces, icons, events: checkEvents(settings.events, [...faces.keys()], [...icons.keys()]) };
+  return { settings, faces, icons, events: checkEvents(settings.events, [...faces.keys()], [...icons.keys()]), switchedOffPrograms: findSwitchedOffPrograms(settings.otherPrograms) };
 }
 
 function startWatching(root, whenEdited, print) {

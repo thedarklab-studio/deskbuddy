@@ -8,7 +8,7 @@ Makes the face follow OpenCode.
 | asks for your permission | `needs-you` | waiting |
 | finishes and waits for you | `done` | done |
 
-## Switch it on
+## Connect it
 
 OpenCode loads plugins from a folder. Copy one file into it.
 
@@ -33,7 +33,20 @@ that project instead.
 
 ## Switch it off
 
-Delete `tictac-buddy.js` from that folder.
+On the page at http://localhost:4747, switch Opencode off under Other programs.
+Or change its line under `"otherPrograms"` in `settings.json` to
+`"opencode": { "on": false }`.
+
+If the page has no switch for it, your `settings.json` is from before the
+switches. Add this next to `"scripts"`, or only the line for `"opencode"` if
+`"otherPrograms"` is already there:
+
+```json
+"otherPrograms": { "opencode": { "on": false } }
+```
+
+To disconnect it for good, delete `tictac-buddy.js` from the folder you copied
+it to.
 
 ## Which OpenCode this is for
 

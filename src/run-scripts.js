@@ -45,7 +45,7 @@ export function createScriptRunner({ folder, send, takeAway, store, print, probl
     if (!script) return Promise.resolve();
     running.delete(name);
     clearInterval(script.askingIfStillThere);
-    send(IDLE, { source: name });
+    send(IDLE, { source: name, fromAScript: true });
     if (why) problems.add(about(name), why);
     whenTheScriptsChange();
     return script.worker.terminate();

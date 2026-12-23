@@ -70,7 +70,7 @@ Two problems can show under Problems:
 
 | Thing | Where | What it is |
 |---|---|---|
-| Settings | `settings.json` | The one place that says everything: the face pack, the button, every event and how it looks, every script and its values |
+| Settings | `settings.json` | The one place that says everything: the face pack, the button, every event and how it looks, every script and its values, a switch for every other program |
 | Scripts | `scripts/` | One file per thing the buddy does by itself: a timer, a check for a new video |
 | Faces | `faces/<pack>/` | One file per face: what the screen shows |
 | Icons | `icons/` | One file per icon, 11 x 11 |
@@ -300,7 +300,19 @@ POST http://127.0.0.1:4747/event     {"event": "needs-you"}
 
 Add `"text": "..."` to the request, or `--text "..."` to the command, to
 show a line of text. Two come ready: `other-programs/claude-code/` and
-`other-programs/opencode/`. Each has a README with the steps to switch it on.
+`other-programs/opencode/`. Each has a README with the steps to connect it.
+
+Each program with a line under `"otherPrograms"` in `settings.json` has a
+switch under Other programs on the page. Both change the same thing:
+
+```json
+"otherPrograms": { "claude": { "on": false }, "opencode": { "on": true } }
+```
+
+Off takes away what that program shows at once, and ignores what it sends
+until you switch it on again. The name is what the program sends as its
+source, up to the first `:`, or its icon when it sends no source. A program
+with no line here shows.
 
 A script that needs a key or password gets it from `secrets.json`. It has
 the same shape as `settings.json` and is laid over it, so the script reads

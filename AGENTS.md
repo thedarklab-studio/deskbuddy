@@ -17,6 +17,46 @@ wait for the answer:
 Ask at most four questions. With nothing to ask, say in one
 sentence what you will build, then build it.
 
+## To set it up for a person
+
+Do this when the person asks you to set deskbuddy up, to start it, or says
+their desk buddy shows nothing. They do not use a terminal: you run every
+command, and you tell them what happened in plain words.
+
+1. **Node.** Run `node -v`. It must say `v18.3` or higher. If Node is
+   missing or older, tell the person and ask before you install anything.
+2. **The folder.** If deskbuddy is not on this computer yet, download
+   `https://github.com/thedarklab-studio/deskbuddy` into a folder named
+   `deskbuddy` in the person's Documents, or where they say. Work in that
+   folder from then on.
+3. **Is it running already?** Ask `http://localhost:4747/state`. If it
+   answers, deskbuddy is running: never start a second one, because only
+   one program can talk to the desk buddy at a time.
+4. **Start it.** `node bin/deskbuddy.js start`. It runs until it is
+   stopped, so start it in a way that keeps it running after you are done
+   and does not hold up your own work.
+5. **Check the desk buddy.** `http://localhost:4747/state` says whether it
+   is connected. When it is not, read the last lines of
+   `logs/deskbuddy.log`:
+
+   | The log says | What it means | What to do |
+   |---|---|---|
+   | `found  port=...` | It is connected | Nothing. Tell the person |
+   | nothing about a port | No desk buddy is plugged in | Ask the person to plug in the USB cable. A charge-only cable does not work |
+   | `not-the-board ... why=cannot-open` | Something else holds the port | Ask the person to close the install page at thedarklab.studio in their browser. Look for a second deskbuddy and stop it |
+   | `screen-did-not-answer` | The board runs but cannot reach its screen | Ask the person to push the four screen wires fully on, then unplug and replug the USB cable |
+   | `pictures-not-confirmed` | The same: the screen is not drawing | The same |
+
+   A desk buddy that was never set up has no deskbuddy on it yet. The
+   person puts it on with the install button at
+   `https://thedarklab.studio/deskbuddy`, in Chrome or Edge. You cannot do
+   that step for them.
+6. **Tell the person**, in two or three sentences: that it is running,
+   whether the desk buddy is connected, and that
+   `http://localhost:4747` shows the face and every setting.
+
+Setting it up never needs a change to `src/`, `harness/` or `test/`.
+
 ## Before and after every change
 
 ```

@@ -55,14 +55,14 @@ function readJsonBody(request) {
  *   POST /event     {"event": "working", "text": "...", "icon": "...", "source": "..."}
  *   POST /button    {"heldSeconds": 0}, with "twice": true for a double press
  *   POST /settings  {"path": ["scripts", "focus-timer", "focusMinutes"], "value": 25}, or {"changes": [{path, value}, ...]} to change several together
- *   GET  /state     what is showing (with "bigText" while big text fills the screen), whether it is resting, what is wrong, and with getDeviceStatus whether the tictac buddy on the desk is connected
+ *   GET  /state     what is showing (with "bigText" while big text fills the screen), whether it is resting, what is wrong, and with getDeviceStatus whether the tictac buddy on the desk is connected, and which version runs
  *   GET  /          the preview page
  */
-export function startLocalServer({ buddy, port = DEFAULT_PORT, preview = null, changeSetting = null, pressButton = null, getProblems = () => [], getDeviceStatus = null }) {
+export function startLocalServer({ buddy, port = DEFAULT_PORT, preview = null, changeSetting = null, pressButton = null, getProblems = () => [], getDeviceStatus = null, version = '' }) {
   const answer = async (request, response) => {
     if (comesFromAnotherWebsite(request)) return reply(response, 403, { ok: false, message: 'Tictac buddy only takes requests from this computer.' });
     if (request.method === 'GET' && request.url === '/state') {
-      return reply(response, 200, { ...buddy.whatIsShowing(), ...bigTextIfAny(buddy), resting: buddy.isResting(), problems: getProblems(), ...(getDeviceStatus ? { device: getDeviceStatus() } : {}) });
+      return reply(response, 200, { ...buddy.whatIsShowing(), ...bigTextIfAny(buddy), resting: buddy.isResting(), problems: getProblems(), ...(getDeviceStatus ? { device: getDeviceStatus() } : {}), ...(version ? { version } : {}) });
     }
     if (request.method === 'GET' && preview?.answerRequest(request, response)) return undefined;
     if (request.method !== 'POST') return reply(response, 404, { ok: false, message: 'Nothing here. Try POST /event or GET /state.' });

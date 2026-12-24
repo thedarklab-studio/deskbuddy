@@ -66,6 +66,15 @@ Two problems can show under Problems:
   Your tictac buddy has a different screen, so it shows none of the faces.
   Use a 128 x 64 screen.
 
+## When there is a new version
+
+The page says "There is a new version." at the top, with a message to copy to
+your coding agent, which then updates it and keeps your settings and your own
+scripts. Tictac buddy never updates by itself. It looks when it starts and then
+once a day, by reading the version number in `package.json` on GitHub, and
+sends nothing about you or your computer. If you remove `"newVersion"` from
+`package.json`, it never looks and you get no notice.
+
 ## How it fits together
 
 | Thing | Where | What it is |

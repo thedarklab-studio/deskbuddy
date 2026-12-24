@@ -51,6 +51,8 @@ export const SCRIPT_FOR_THE_PAGE = `
   ${valueOfABox}
   ${changesWhenABoxChanges}
   const settings = document.getElementById('settings');
+  const newVersionPlace = document.getElementById('new-version-place');
+  let newVersionNotice = newVersionPlace.innerHTML;
   let rememberedForEachEvent = {};
   let noteGoesAway = null;
   const say = (text, kind) => {
@@ -65,10 +67,13 @@ export const SCRIPT_FOR_THE_PAGE = `
   async function showTheSettingsAsTheyAreNow() {
     const open = [...settings.querySelectorAll('details[open]')].map((details) => details.dataset.name);
     const page = await (await fetch('/')).text();
-    const fresh = new DOMParser().parseFromString(page, 'text/html').getElementById('settings');
-    settings.innerHTML = fresh.innerHTML;
+    const fresh = new DOMParser().parseFromString(page, 'text/html');
+    settings.innerHTML = fresh.getElementById('settings').innerHTML;
     for (const details of settings.querySelectorAll('details')) details.open = open.includes(details.dataset.name);
     listenToTheBoxes();
+    const freshNotice = fresh.getElementById('new-version-place').innerHTML;
+    if (freshNotice !== newVersionNotice) newVersionPlace.innerHTML = freshNotice;
+    newVersionNotice = freshNotice;
   }
 
   const valueOnThePage = (path) => {

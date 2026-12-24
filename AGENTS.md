@@ -57,6 +57,109 @@ command, and you tell them what happened in plain words.
 
 Setting it up never needs a change to `src/`, `harness/` or `test/`.
 
+## To update
+
+Do this when the person asks for the newest version of their tictac buddy.
+You run every command, in their tictac buddy folder, the one with
+`settings.json`. On Windows use PowerShell, and write `curl.exe` for `curl`.
+Only an update may change `src/`, `harness/` and `test/`.
+
+1. **Make a backup.** If `../tictac-buddy-backup` is there already, first
+   rename that old one to a free name, such as `../tictac-buddy-backup-1`.
+   - Mac, Linux: `cp -Rp . ../tictac-buddy-backup`
+   - Windows: `robocopy . ..\tictac-buddy-backup /E` (for every `robocopy`,
+     an exit code under 8 means it worked)
+2. **Is there a folder `.git`?** Yes: do step 3, not step 4. No: do step 4,
+   not step 3.
+3. **With `.git`.** "Nothing to commit" is fine. Never push.
+
+   ```
+   git add -A
+   git -c user.name=me -c user.email=me@localhost commit --no-verify -m "My own changes"
+   git fetch https://github.com/thedarklab-studio/tictac-buddy main
+   git -c user.name=me -c user.email=me@localhost merge FETCH_HEAD -m "Newest version"
+   ```
+
+   `CONFLICT` in `settings.json`: run these two, and never edit it by hand:
+
+   ```
+   git checkout --theirs settings.json
+   node bin/keep-my-settings.js ../tictac-buddy-backup/settings.json settings.json
+   ```
+
+   `CONFLICT` in another file: do step 5 for it. Between `<<<<<<<` and
+   `=======` is the person's, from there to `>>>>>>>` the new one. No such
+   line may be left.
+
+   After a `CONFLICT`, finish with:
+
+   ```
+   git add -A
+   git -c user.name=me -c user.email=me@localhost commit --no-verify -m "Newest version"
+   ```
+
+   If git says `refusing to merge unrelated histories`, do step 4 too, and
+   then these last two commands.
+4. **Without `.git`.** First list the files the person changed or made:
+   - Mac, Linux: `find . -type f -newer package.json -print -exec touch {} +`
+   - Windows: `Get-ChildItem -Recurse -File | Where-Object { $_.LastWriteTime -gt (Get-Item package.json).LastWriteTime } | ForEach-Object { $_.LastWriteTime = Get-Date; $_.FullName }`
+
+   Keep that list. If nearly every file is in it, the dates say nothing: ask
+   the person what they changed. If `../tictac-buddy-new` is there already,
+   delete it. Then get the new version. If a command fails, stop there:
+
+   ```
+   mkdir ../tictac-buddy-new
+   curl -fL -o ../tictac-buddy-new.tar.gz https://github.com/thedarklab-studio/tictac-buddy/archive/refs/heads/main.tar.gz
+   tar -xzf ../tictac-buddy-new.tar.gz -C ../tictac-buddy-new --strip-components 1
+   ```
+
+   Put it over the old one:
+   - Mac, Linux: `cp -Rp ../tictac-buddy-new/. .`
+   - Windows: `robocopy ..\tictac-buddy-new . /E`
+
+   Straight after that, put the person's settings back:
+
+   ```
+   node bin/keep-my-settings.js ../tictac-buddy-backup/settings.json ../tictac-buddy-new/settings.json
+   ```
+
+   For every other file in the list that is also in `../tictac-buddy-new`,
+   do step 5: the person's is in `../tictac-buddy-backup`.
+5. **A file that both changed: keep both.**
+   - A script, or another file with code or words: put the person's change in
+     the new file. If you cannot tell which change is theirs, ask them. If
+     the two cannot work together, keep the person's as
+     `scripts/my-<name>.js`, with its own lines in `settings.json`.
+   - A face or an icon: keep the person's.
+6. **Check it**: `node harness/check.js` must end with "All good". If it
+   says FAIL, run it in the backup folder too:
+   - The backup has the same FAIL: leave it.
+   - A test fails only because of a value or a change that is the person's:
+     leave what is theirs, and tell them which test and why.
+   - It names a file that is not in the new version and that the person did
+     not make: delete that file.
+   - Anything else: fix it, most often by doing step 5 again.
+7. **OpenCode.** Only if `~/.config/opencode/plugin/tictac-buddy.js` exists,
+   copy the new `other-programs/opencode/tictac-buddy.js` over it.
+8. **Stop the one that is running**, and never every Node program:
+
+   | | Its number | What it is | Stop it |
+   |---|---|---|---|
+   | Mac | `lsof -nP -t -iTCP:4747 -sTCP:LISTEN` | `ps -o command= -p <number>` | `kill -INT <number>` |
+   | Linux | `ss -ltnp "sport = :4747"`, after `pid=` | `ps -o command= -p <number>` | `kill -INT <number>` |
+   | Windows | `(Get-NetTCPConnection -LocalPort 4747 -State Listen).OwningProcess` | `(Get-CimInstance Win32_Process -Filter "ProcessId=<number>").CommandLine` | `Stop-Process -Id <number>` |
+
+   No number: go on. If what it is does not say `tictac-buddy` and `start`,
+   leave it and tell the person. Afterwards there must be no number.
+9. **Start it**: steps 4 and 5 of "To set it up for a person".
+10. **Tell the person**, in a few plain sentences: what is new (compare
+    `README.md` with the backup's), that their settings and scripts are still
+    there, and where the backup is. Name every script that is on in
+    `settings.json` but is not in the backup's: it came with the update, and
+    they can switch it off on the page. Delete `../tictac-buddy-new` and
+    `../tictac-buddy-new.tar.gz`. Leave the backup.
+
 ## Before and after every change
 
 ```

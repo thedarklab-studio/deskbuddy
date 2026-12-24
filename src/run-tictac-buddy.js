@@ -14,6 +14,8 @@ import { createScriptRunner } from './run-scripts.js';
 import { createProblemList } from './problems.js';
 import { watchForEdits } from './watch-for-edits.js';
 import { createStore } from './store.js';
+import { createNewVersionLookout } from './new-version.js';
+import { sayThatItIsAlreadyRunning } from './already-running.js';
 import { loadSettings, readSettingsFileOnly } from './load-settings.js';
 import { drawSettingsPage } from './settings-page.js';
 import { inTheWordsOfTheScripts, readTheWordsOfTheScripts } from './script-words.js';
@@ -67,7 +69,9 @@ export async function runTictacBuddy(root) {
   const problems = createProblemList(print, writeProblemsInTheLog(log));
   const noteAnErrorInTictacBuddyItself = (error) => problems.add('Tictac buddy', `had an error: ${String(error?.stack ?? error).split('\n').slice(0, 2).join(' ')}`);
   let now = loadEverything(root);
+  const newVersionLookout = createNewVersionLookout(root);
   const preview = createBrowserPreview({
+    getWhatToTellYourAgent: newVersionLookout.whatToTellYourAgent,
     getEvents: () => [...now.events.keys()],
     getIcons: () => [...now.icons.keys()],
     getSettingsPage: () => drawSettingsPage(settingsFileOrNothing(), {
@@ -142,10 +146,10 @@ export async function runTictacBuddy(root) {
 
   let server;
   try {
-    server = await startLocalServer({ buddy, port: DEFAULT_PORT, preview, changeSetting: changeSettingFromThePage, pressButton: pressButtonFromThePage, getProblems: problems.list, getDeviceStatus: deviceLink.status });
+    server = await startLocalServer({ buddy, port: DEFAULT_PORT, preview, changeSetting: changeSettingFromThePage, pressButton: pressButtonFromThePage, getProblems: problems.list, getDeviceStatus: deviceLink.status, version: newVersionLookout.version });
   } catch (error) {
     if (error.code !== 'EADDRINUSE') throw error;
-    console.error(`Tictac buddy is already running: open http://localhost:${DEFAULT_PORT} and use that one. Leave it running. To test a change, run: node harness/check.js (it runs its own copy).`);
+    console.error(await sayThatItIsAlreadyRunning(newVersionLookout.version, DEFAULT_PORT));
     return 1;
   }
   try {
@@ -160,6 +164,7 @@ export async function runTictacBuddy(root) {
     throw error;
   }
   const stopWatching = startWatching(root, useWhatWasEditedByHand, print);
+  newVersionLookout.start();
   process.on('uncaughtException', noteAnErrorInTictacBuddyItself);
   process.on('unhandledRejection', noteAnErrorInTictacBuddyItself);
   console.log(`Tictac buddy is running. Open http://localhost:${DEFAULT_PORT} to see the face and change settings.`);
@@ -167,6 +172,7 @@ export async function runTictacBuddy(root) {
   if (scripts.namesRunning().length) console.log(`Scripts running: ${scripts.namesRunning().join(', ')}. Switch them off on the preview page or in settings.json.`);
 
   await new Promise((resolve) => { process.once('SIGINT', resolve); });
+  newVersionLookout.stop();
   stopWatching();
   await scripts.stopAll();
   buddy.stop();

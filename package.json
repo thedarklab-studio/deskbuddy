@@ -1,6 +1,6 @@
 {
   "name": "tictac-buddy",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An open source buddy for your desk that is easy to extend and customize.",
   "type": "module",
   "bin": {
@@ -12,6 +12,10 @@
   "scripts": {
     "check": "node harness/check.js",
     "test": "node --test"
+  },
+  "newVersion": {
+    "lookAt": "https://raw.githubusercontent.com/thedarklab-studio/tictac-buddy/main/package.json",
+    "tellYourAgent": "Update my tictac buddy to the newest version from GitHub. Keep my settings and my own scripts, then start it again."
   },
   "license": "MIT"
 }

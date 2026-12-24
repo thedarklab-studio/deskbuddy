@@ -1,18 +1,22 @@
 import { SCREEN_WIDTH, SCREEN_HEIGHT } from './load-faces.js';
 import { MAX_TEXT_LENGTH } from './draw-bottom-line.js';
+import { drawPlaceForTheNewVersionNotice } from './new-version-on-the-page.js';
 import { escapeForPage } from './settings-page.js';
 
 /** Everything the page sends comes from this one sender, whatever icon is picked, so its idle takes away all it showed. */
 export const PREVIEW_PAGE_SENDER = 'the preview page';
 
-const page = (events, icons, settingsPage) => `<!doctype html>
+const page = (events, icons, settingsPage, whatToTellYourAgent) => `<!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>tictac buddy</title>
 <style>
   * { box-sizing: border-box; }
   body { background: #131316; color: #e8e8ea; font: 15px/1.45 system-ui, sans-serif; margin: 0; padding: 32px 24px 80px; }
   main { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 560px); gap: 40px; justify-content: center; align-items: start; }
   #preview { position: sticky; top: 32px; text-align: center; }
-  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 560px); } #preview { position: static; } }
+  #new-version { max-width: 1070px; margin: 0 auto 28px; padding: 12px 16px; background: #1b1b1f; border: 1px solid #2e9e4f; border-radius: 14px; }
+  #new-version p { margin: 0; }
+  #new-version p + p { margin-top: 6px; color: #c9c9cf; }
+  @media (max-width: 1000px) { main { grid-template-columns: minmax(0, 560px); } #new-version { max-width: 560px; } #preview { position: static; } }
   .body { display: inline-flex; background: #b3120f; border-radius: 34px; padding: 26px; gap: 18px; align-items: stretch; max-width: 100%; }
   .face { background: #0c0c0d; border-radius: 16px; padding: 14px; min-width: 0; }
   canvas { display: block; width: ${SCREEN_WIDTH * 3}px; max-width: 100%; aspect-ratio: 2; image-rendering: pixelated; background: #000; border-radius: 4px; }
@@ -66,6 +70,7 @@ const page = (events, icons, settingsPage) => `<!doctype html>
   .setting input[type=checkbox]:checked::after { left: 21px; }
   [hidden] { display: none !important; }
 </style>
+${drawPlaceForTheNewVersionNotice(whatToTellYourAgent)}
 <main>
 <section id="preview">
 <div class="body"><div class="face"><canvas id="screen" width="${SCREEN_WIDTH}" height="${SCREEN_HEIGHT}"></canvas></div>
@@ -114,7 +119,7 @@ ${settingsPage}
   }
 </script>`;
 
-export function createBrowserPreview({ getEvents = () => [], getIcons = () => [], getSettingsPage = () => '' }) {
+export function createBrowserPreview({ getEvents = () => [], getIcons = () => [], getSettingsPage = () => '', getWhatToTellYourAgent = () => '' }) {
   const clients = new Set();
   let latest = null;
   let device = '';
@@ -131,7 +136,7 @@ export function createBrowserPreview({ getEvents = () => [], getIcons = () => []
     },
     answerRequest(request, response) {
       if (request.url === '/') {
-        const html = page(getEvents(), getIcons(), getSettingsPage());
+        const html = page(getEvents(), getIcons(), getSettingsPage(), getWhatToTellYourAgent());
         response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
         response.end(html);
         return true;

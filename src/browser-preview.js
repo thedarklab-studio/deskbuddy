@@ -57,6 +57,8 @@ const page = (events, icons, settingsPage) => `<!doctype html>
   .setting small.warning { color: #ffb4ab; }
   .setting input[type=number] { width: 90px; }
   .setting input[type=text] { width: 230px; }
+  .setting[data-path^='["scripts"'][data-kind=text] { flex-wrap: wrap; gap: 6px; }
+  .setting[data-path^='["scripts"'] input[type=text] { width: 100%; font-size: 13px; }
   .setting select { min-width: 150px; }
   .setting input[type=checkbox] { appearance: none; flex: none; width: 42px; height: 24px; padding: 0; border-radius: 12px; background: #3a3a42; border: 0; position: relative; cursor: pointer; transition: background 0.15s; }
   .setting input[type=checkbox]::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #e8e8ea; transition: left 0.15s; }

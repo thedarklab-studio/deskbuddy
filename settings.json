@@ -57,7 +57,7 @@
     },
     "new-video": {
       "on": true,
-      "channelId": "UC8XUYz0CF8GGqpE8SGWs5mw",
+      "channelId": "https://www.youtube.com/channel/UC8XUYz0CF8GGqpE8SGWs5mw",
       "checkEveryMinutes": 15
     }
   },

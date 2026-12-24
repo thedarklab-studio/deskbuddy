@@ -267,12 +267,29 @@ A script is one file in `scripts/` that the buddy runs itself. This is
 the shape of every one:
 
 ```js
+// Coffee
+// Shows a face when you press the button for coffee.
+// minutes: Minutes to show it. 10 is about one cup.
+
 export function start({ settings, send, whenButtonIsPressed }) {
-  whenButtonIsPressed(() => send('coffee'));
+  whenButtonIsPressed(() => {
+    send('coffee-time');
+    setTimeout(() => send('idle'), settings.minutes * 60 * 1000);
+  });
 }
 ```
 
-Add it to `settings.json` under `"scripts"` with `"on": true` and it runs.
+The comment at the very top is what the page shows on the script's card:
+the title, what it does, then one line for each setting, with its name in
+`settings.json`, a label and a hint if you want one. Without it the page
+shows the names from `settings.json`.
+
+Add it to `settings.json` under `"scripts"`, here as
+`"coffee": { "on": true, "minutes": 10 }`. Say how it looks under
+`"events"`: `"coffee-time": { "face": "asleep", "label": "Coffee" }`, with no
+`"seconds"`, because the script says when it ends. Then set a press of the
+button to it.
+
 `scripts/focus-timer.js` is the one to read first. `AGENTS.md` lists
 everything a script gets, and is written so a coding agent can add one for
 you.
@@ -282,7 +299,11 @@ Scripts that come with it:
 | Script | What it does |
 |---|---|
 | `scripts/focus-timer.js` | A focus timer the button starts |
-| `scripts/new-video.js` | Shows when a YouTube channel has a new video |
+| `scripts/new-video.js` | Shows a face when a YouTube channel you like posts a new video |
+
+To follow another channel, paste the link to it on the page, like
+`https://www.youtube.com/@name`. In `settings.json` it is `"channelId"`,
+which also takes `@name` or the channel's code that starts with UC.
 
 ## From another program
 

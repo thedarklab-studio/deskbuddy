@@ -2,7 +2,11 @@ import { BUTTON_DOES_NOTHING, BUTTON_PRESSES, DEFAULT_DOUBLE_PRESS_WITHIN_SECOND
 import { EVENT_OPTION_WHEN_LEFT_OUT, EVENT_OPTIONS } from './check-events.js';
 import { MAX_TEXT_LENGTH } from './draw-bottom-line.js';
 import { isGroupOfSettings } from './load-settings.js';
+import { inTheWordsOfTheScripts } from './script-words.js';
 import { SCRIPT_FOR_THE_PAGE } from './settings-page-in-the-browser.js';
+
+const MOST_CHARACTERS_IN_A_SCRIPT_SETTING = 500; // a link can be long
+const mostCharactersFor = (path) => (path[0] === 'scripts' ? MOST_CHARACTERS_IN_A_SCRIPT_SETTING : MAX_TEXT_LENGTH);
 
 const ownsSetting = (group, name) => isGroupOfSettings(group) && Object.hasOwn(group, name);
 
@@ -22,11 +26,11 @@ export function listSettingsForPage(settings, path = []) {
   });
 }
 
-function checkNewValue(oldValue, newValue) {
+function checkNewValue(oldValue, newValue, mostCharacters) {
   if (typeof oldValue === 'number' && (typeof newValue !== 'number' || !Number.isFinite(newValue))) throw new Error('That is not a number.');
   if (typeof oldValue === 'boolean' && typeof newValue !== 'boolean') throw new Error('That setting must be yes or no.');
   if (typeof oldValue === 'string' && typeof newValue !== 'string') throw new Error('That setting must be text.');
-  if (typeof newValue === 'string' && newValue.length > MAX_TEXT_LENGTH) throw new Error(`That text is too long. Keep it under ${MAX_TEXT_LENGTH} characters.`);
+  if (typeof newValue === 'string' && newValue.length > mostCharacters) throw new Error(`That text is too long. Keep it under ${mostCharacters} characters.`);
 }
 
 const isAnEventOptionLeftOut = (settings, path) => path.length === 3 && path[0] === 'events' && ownsSetting(settings.events, path[1])
@@ -52,19 +56,22 @@ function leaveOutWhatIsAsUsual(settings, event) {
   return { ...settings, events: { ...settings.events, [event]: Object.fromEntries(written) } };
 }
 
-function changeOneValue(settings, path, newValue) {
+function changeOneValue(settings, path, newValue, mostCharacters = mostCharactersFor(path ?? [])) {
   const noSuchSetting = new Error('There is no setting with that name.');
   if (!Array.isArray(path) || path.length === 0 || !path.every((name) => typeof name === 'string')) throw noSuchSetting;
   const [name, ...rest] = path;
   if (!ownsSetting(settings, name)) throw noSuchSetting;
-  if (rest.length > 0) return { ...settings, [name]: changeOneValue(settings[name], rest, newValue) };
+  if (rest.length > 0) return { ...settings, [name]: changeOneValue(settings[name], rest, newValue, mostCharacters) };
   if (!KIND_OF_VALUE[typeof settings[name]]) throw noSuchSetting;
-  checkNewValue(settings[name], newValue);
+  checkNewValue(settings[name], newValue, mostCharacters);
   return { ...settings, [name]: newValue };
 }
 
 const SAFE_ON_A_PAGE = { '&': '&#38;', '<': '&lt;', '>': '&gt;', '"': '&#34;', "'": '&#39;' };
 export const escapeForPage = (text) => String(text).replace(/[&<>"']/g, (character) => SAFE_ON_A_PAGE[character]);
+
+/** What a script is called on the page: the title in its own file, or its name in settings.json. */
+const titleOfAScript = (name, scriptWords = {}) => (ownsSetting(scriptWords, name) && scriptWords[name].title) || nameInPlainWords(name);
 
 const scriptsThatUseTheButton = ({ whatEachScriptDoesWithTheButton: doesWithTheButton }) => (doesWithTheButton
   ? [BUTTON_DOES_NOTHING, ...Object.keys(doesWithTheButton).filter((name) => doesWithTheButton[name] === 'uses the button')]
@@ -83,11 +90,12 @@ function listChoices(path, choices) {
 function drawOneBox(box, choices = {}) {
   const path = escapeForPage(JSON.stringify(box.path));
   const names = box.kind === 'text' ? listChoices(box.path, choices) : null;
-  const drawChoice = (name) => `<option value="${escapeForPage(name)}"${name === box.value ? ' selected' : ''}>${escapeForPage(nameInPlainWords(name) || 'None')}</option>`;
+  const titleOfAChoice = (name) => (box.path[0] === 'button' ? titleOfAScript(name, choices.scriptWords) : nameInPlainWords(name));
+  const drawChoice = (name) => `<option value="${escapeForPage(name)}"${name === box.value ? ' selected' : ''}>${escapeForPage(titleOfAChoice(name) || 'None')}</option>`;
   const input = names ? `<select>${[...new Set([box.value, ...names])].map(drawChoice).join('')}</select>` : {
     number: `<input type="number" step="any" value="${escapeForPage(box.value)}">`,
     'yes-no': `<input type="checkbox"${box.value ? ' checked' : ''}>`,
-    text: `<input type="text" maxlength="${MAX_TEXT_LENGTH}" value="${escapeForPage(box.value)}">`,
+    text: `<input type="text" maxlength="${mostCharactersFor(box.path)}" value="${escapeForPage(box.value)}">`,
   }[box.kind];
   const hint = box.hint ? `<small>${escapeForPage(box.hint)}</small>` : '';
   const warning = box.warning ? `<small class="warning">${escapeForPage(box.warning)}</small>` : '';
@@ -110,9 +118,9 @@ function labelOfAButtonSetting(name, button) {
 }
 
 /** Why a press set to this script would do nothing, or '' when it works. The page shows the choice as it is, with this beside it. */
-function whyThisPressDoesNothing(name, scripts, { whatEachScriptDoesWithTheButton: doesWithTheButton }) {
+function whyThisPressDoesNothing(name, scripts, { whatEachScriptDoesWithTheButton: doesWithTheButton, scriptWords }) {
   if (!doesWithTheButton || typeof name !== 'string' || name === BUTTON_DOES_NOTHING) return '';
-  const called = `"${nameInPlainWords(name)}"`;
+  const called = `"${titleOfAScript(name, scriptWords)}"`;
   if (!ownsSetting(scripts, name)) return `There is no script called "${name}", so this press does nothing. Pick another.`;
   if (scripts[name]?.on !== true) return `${called} is switched off, so this press does nothing. Switch it on under Scripts, or pick another.`;
   if (!doesWithTheButton[name]) return `${called} is on but not running, so this press does nothing. See the problems at the top.`;
@@ -126,6 +134,13 @@ function boxesOfTheButton(boxes, settings, choices) {
     label: labelOfAButtonSetting(box.path[1], settings.button),
     warning: BUTTON_PRESSES.includes(box.path[1]) ? whyThisPressDoesNothing(box.value, settings.scripts, choices) : '',
   }));
+}
+
+/** The boxes of a script with the labels from its own file, and its switch last. */
+function boxesOfAScript(boxes, { labels = {} } = {}) {
+  const withItsWords = boxes.map((box) => (box.path.length === 3 && ownsSetting(labels, box.path[2]) ? { ...box, ...labels[box.path[2]] } : box));
+  const isTheSwitch = (box) => box.path.length === 3 && box.path[2] === 'on';
+  return [...withItsWords.filter((box) => !isTheSwitch(box)), ...withItsWords.filter(isTheSwitch)];
 }
 
 /** The folders with the files of a program: "some-tool" has the folder some-tool, or some-tool-app. */
@@ -155,7 +170,8 @@ function drawWhereAnEventShows(name, written) {
   return `<div class="setting"><span>Shows as<small>Where on the screen this event goes: a face, an icon in the top row, or both</small></span></div>${Object.entries(WHERE_AN_EVENT_SHOWS).map(drawPlace).join('')}`;
 }
 
-export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choices = {}, otherPrograms = [] } = {}) {
+export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choices: listsToPickFrom = {}, otherPrograms = [], scriptWords = {} } = {}) {
+  const choices = { ...listsToPickFrom, scriptWords };
   const boxes = listSettingsForPage(settings);
   const draw = (box) => drawOneBox(box, choices);
   const boxesIn = (...start) => boxes.filter((box) => start.every((name, place) => box.path[place] === name));
@@ -178,7 +194,8 @@ export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choic
     return `<details data-name="${escapeForPage(name)}"><summary>${escapeForPage(nameInPlainWords(name))}<small>${escapeForPage(eventInShort(written))}</small></summary>${drawWhereAnEventShows(name, written)}${boxesOfEvent(name).map(drawEventBox).join('')}</details>`;
   };
   const drawLastLog = (lastLog) => (lastLog ? `<p class="last-log">Said at ${lastLog.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}: ${escapeForPage(lastLog.text)}</p>` : '');
-  const drawScript = (name) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(name))}</h3>${drawLastLog(lastLogs[name])}${boxesIn('scripts', name).map(draw).join('')}</div>`;
+  const drawAbout = (about) => (about ? `<p class="about">${escapeForPage(about)}</p>` : '');
+  const drawScript = (name) => `<div class="card"><h3>${escapeForPage(titleOfAScript(name, scriptWords))}</h3>${drawAbout(scriptWords[name]?.about)}${drawLastLog(lastLogs[name])}${boxesOfAScript(boxesIn('scripts', name), scriptWords[name]).map(draw).join('')}</div>`;
   const stepsToConnect = (folders) => folders.map((folder) => ` The steps to connect it are in other-programs/${escapeForPage(folder)}/README.md.`).join('');
   const drawOtherProgram = (name) => `<div class="card"><h3>${escapeForPage(nameInPlainWords(name))}</h3><p class="about">Switch it off and nothing it sends shows.${stepsToConnect(foldersOfTheProgram(name, otherPrograms))}</p>${boxesIn('otherPrograms', name).map(draw).join('')}</div>`;
   const foldersWithoutASwitch = otherPrograms.filter((folder) => !namesIn('otherPrograms').some((name) => foldersOfTheProgram(name, [folder]).length));
@@ -186,7 +203,7 @@ export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choic
   const section = (title, about, content) => (content ? `<h2>${title}</h2>${about ? `<p class="about">${about}</p>` : ''}\n${content}` : '');
   return `<section id="settings"><h2>Settings</h2>
 <p id="settings-note">Change a value and it is saved in settings.json and used straight away.</p>
-${problems.length ? `<ul id="problems">${problems.map(({ about, text }) => `<li>${escapeForPage(`${about} ${text}`)}</li>`).join('')}</ul>` : ''}
+${problems.length ? `<ul id="problems">${problems.map(({ about, text }) => `<li>${escapeForPage(inTheWordsOfTheScripts(`${about} ${text}`, scriptWords))}</li>`).join('')}</ul>` : ''}
 ${groups.map(drawGroup).join('\n')}
 ${section('Button', 'What each press starts.', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '')}
 ${section('Events', 'How each event looks. Open one to change it.', namesIn('events').map(drawEvent).join(''))}

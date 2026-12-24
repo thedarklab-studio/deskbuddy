@@ -16,6 +16,7 @@ import { watchForEdits } from './watch-for-edits.js';
 import { createStore } from './store.js';
 import { loadSettings, readSettingsFileOnly } from './load-settings.js';
 import { drawSettingsPage } from './settings-page.js';
+import { inTheWordsOfTheScripts, readTheWordsOfTheScripts } from './script-words.js';
 import { createPageSettingsChanger } from './change-settings-from-the-page.js';
 import { writeProblemsInTheLog } from './problems-in-the-log.js';
 import { createCappedLog } from './device/core/capped-log.js';
@@ -70,12 +71,14 @@ export async function runTictacBuddy(root) {
     getEvents: () => [...now.events.keys()],
     getIcons: () => [...now.icons.keys()],
     getSettingsPage: () => drawSettingsPage(settingsFileOrNothing(), {
+      scriptWords: wordsOfTheScripts(),
       problems: problems.list(),
       lastLogs: scripts.lastLogOfEachScript(),
       choices: { facePacks: listFacePacks(join(root, 'faces')), faces: [...now.faces.keys()], icons: [...now.icons.keys()], whatEachScriptDoesWithTheButton: scripts.whatEachScriptDoesWithTheButton() },
       otherPrograms: listFoldersIn(join(root, 'other-programs')),
     }),
   });
+  const wordsOfTheScripts = () => readTheWordsOfTheScripts(join(root, 'scripts'), settingsFileOrNothing().scripts);
   const settingsFileOrNothing = () => {
     try {
       return readSettingsFileOnly(root);
@@ -110,7 +113,8 @@ export async function runTictacBuddy(root) {
     scripts.useSettings(now.settings.scripts);
     lookAtTheButtonAgain();
   };
-  const changeSetting = createPageSettingsChanger({ root, checkEverything: (settings) => checkEverything(root, settings), scripts, getSettingsInUse: () => now.settings, use });
+  const changeSettings = createPageSettingsChanger({ root, checkEverything: (settings) => checkEverything(root, settings), scripts, getSettingsInUse: () => now.settings, use });
+  const changeSettingFromThePage = (changes) => changeSettings(changes).catch((error) => { throw new Error(inTheWordsOfTheScripts(error.message, wordsOfTheScripts())); });
 
   const scriptsEditedAndNotStartedAgain = new Set();
   const useWhatWasEditedByHand = (edited) => {
@@ -131,10 +135,14 @@ export async function runTictacBuddy(root) {
 
   const theButton = createTheButtonsAnswers({ problems, scripts, getSettings: () => now.settings });
   const pressButton = theButton.press;
+  const pressButtonFromThePage = (...press) => {
+    const pressed = pressButton(...press);
+    return { ...pressed, answer: inTheWordsOfTheScripts(pressed.answer, wordsOfTheScripts()) };
+  };
 
   let server;
   try {
-    server = await startLocalServer({ buddy, port: DEFAULT_PORT, preview, changeSetting, pressButton, getProblems: problems.list, getDeviceStatus: deviceLink.status });
+    server = await startLocalServer({ buddy, port: DEFAULT_PORT, preview, changeSetting: changeSettingFromThePage, pressButton: pressButtonFromThePage, getProblems: problems.list, getDeviceStatus: deviceLink.status });
   } catch (error) {
     if (error.code !== 'EADDRINUSE') throw error;
     console.error(`Tictac buddy is already running: open http://localhost:${DEFAULT_PORT} and use that one. Leave it running. To test a change, run: node harness/check.js (it runs its own copy).`);

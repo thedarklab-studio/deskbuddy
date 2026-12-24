@@ -95,14 +95,27 @@ never names a face, a label or an icon.
 
 1. Write `scripts/<name>.js`. Copy `scripts/focus-timer.js` for something
    the button starts, `scripts/new-video.js` for something that checks the
-   internet.
+   internet. Start the file with this comment, at the very top:
 
    ```js
+   // Tea timer
+   // Press the button and it tells you when your tea is ready.
+   // minutes: Minutes to wait. Black tea takes 3.
+
    export function start({ settings, send, whenButtonIsPressed }) {
      if (typeof settings.minutes !== 'number' || settings.minutes <= 0) throw new Error('settings.json needs "minutes" for tea-timer: a number above 0.');
      whenButtonIsPressed(() => setTimeout(() => send('tea-is-ready'), settings.minutes * 60 * 1000));
    }
    ```
+
+   The page shows the comment on the script's card, so write it for a
+   person, in everyday words. One line each:
+
+   - the title: a few words, no full stop
+   - what it does: one sentence
+   - for every value in `settings.json` except `on`:
+     `// <its name in settings.json>: <label>. <hint>`. The hint may be left
+     out.
 
 2. Add it under `"scripts"` in `settings.json` (not in `package.json`),
    with every value the person may want to change:
@@ -122,13 +135,14 @@ never names a face, a label or an icon.
 
 That is all. Write only the options an event needs: the page at
 `http://localhost:4747` shows a box for every value and every option, so
-never build a form or a server.
+never build a form or a server. An edited comment shows when the page is
+loaded again.
 
 ## What a script gets
 
 | It gets | What it is for |
 |---|---|
-| `settings` | Its own lines from `settings.json`, so `settings.minutes`. Every value the person may change comes from here. Say what is missing: `throw new Error('settings.json needs "minutes" for tea-timer: a number above 0.')`. The page refuses a value that makes `start()` throw, with these words |
+| `settings` | Its own lines from `settings.json`, so `settings.minutes`. Every value the person may change comes from here. Say what is missing: `throw new Error('settings.json needs "minutes" for tea-timer: a number above 0.')`. The page refuses a value that makes `start()` throw, with these words, and puts the label from the comment in place of `settings.json needs "minutes" for tea-timer` |
 | `send(event, { text })` | Say that something happened |
 | `send('idle')` | Take away everything this script is showing |
 | `takeAway(event)` | Take away one event this script is showing, and leave the rest |

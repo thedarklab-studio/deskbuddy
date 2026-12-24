@@ -1,3 +1,8 @@
+// Focus timer
+// Press the button to start it: time to focus, then a break. Press again to stop it.
+// focusMinutes: Minutes to focus
+// breakMinutes: Minutes of break. 0 for no break.
+
 const ONE_MINUTE_MS = 60 * 1000;
 const LOOK_AT_THE_CLOCK_EVERY_MS = 15 * 1000;
 

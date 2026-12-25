@@ -1,6 +1,6 @@
 {
   "name": "tictac-buddy",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "An open source buddy for your desk that is easy to extend and customize.",
   "type": "module",
   "bin": {

@@ -205,7 +205,7 @@ export function drawSettingsPage(settings, { problems = [], lastLogs = {}, choic
 <p id="settings-note">Change a value and it is saved in settings.json and used straight away.</p>
 ${problems.length ? `<ul id="problems">${problems.map(({ about, text }) => `<li>${escapeForPage(inTheWordsOfTheScripts(`${about} ${text}`, scriptWords))}</li>`).join('')}</ul>` : ''}
 ${groups.map(drawGroup).join('\n')}
-${section('Button', 'What each press starts.', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '')}
+${section('Button', 'What each press does (if you connected a button to your buddy).', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '')}
 ${section('Events', 'How each event looks. Open one to change it.', namesIn('events').map(drawEvent).join(''))}
 ${section('Scripts', 'What tictac buddy does by itself.', namesIn('scripts').map(drawScript).join('\n'))}
 ${section('Other programs', 'Programs that tell tictac buddy what they are doing.', [...namesIn('otherPrograms').map(drawOtherProgram), ...foldersWithoutASwitch.map(drawFolderWithoutASwitch)].join('\n'))}

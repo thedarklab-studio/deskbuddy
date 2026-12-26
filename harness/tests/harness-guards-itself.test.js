@@ -14,7 +14,7 @@ const LEAVE_OUT = ['node_modules', '.git', 'store.json'];
 
 /** Copy the project into its own fresh git repository, with everything committed. */
 function copyWithItsOwnGit() {
-  const root = mkdtempSync(join(tmpdir(), 'tictac-buddy-harness-git-'));
+  const root = mkdtempSync(join(tmpdir(), 'desk-buddy-harness-git-'));
   cpSync(PROJECT, root, { recursive: true, filter: (path) => !LEAVE_OUT.includes(basename(path)) });
   const git = (...args) => spawnSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args], { cwd: root, encoding: 'utf8' });
   git('init', '-q', '.');

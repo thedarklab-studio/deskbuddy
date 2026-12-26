@@ -29,9 +29,9 @@ export async function loadRules() {
 export async function runRules(root, options = {}) {
   const results = [];
   for (const rule of await loadRules()) {
-    // A rule that runs tictac buddy waits until the rules before it pass: a
-    // broken file would only stop tictac buddy from starting, the same problem twice.
-    if (rule.runsTictacBuddy && results.some((result) => result.problems.length)) {
+    // A rule that runs desk buddy waits until the rules before it pass: a
+    // broken file would only stop desk buddy from starting, the same problem twice.
+    if (rule.runsDeskBuddy && results.some((result) => result.problems.length)) {
       results.push({ rule, problems: [], skipped: true });
       continue;
     }

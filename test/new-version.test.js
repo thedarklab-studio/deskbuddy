@@ -12,7 +12,7 @@ const until = async (isSo, limitMs = 5000) => { for (let waited = 0; waited < li
 
 /** A folder with only a package.json, gone when the test ends. */
 function folderWith(context, packageFile) {
-  const root = mkdtempSync(join(tmpdir(), 'tictac-buddy-version-'));
+  const root = mkdtempSync(join(tmpdir(), 'desk-buddy-version-'));
   context.after(() => rmSync(root, { recursive: true, force: true }));
   if (packageFile !== null) writeFileSync(join(root, 'package.json'), typeof packageFile === 'string' ? packageFile : JSON.stringify(packageFile));
   return root;
@@ -38,7 +38,7 @@ async function lookoutThatAsks(context, answer, { version = '0.2.0', ...options 
   return { lookout, requests };
 }
 
-const sayVersion = (version) => (response) => response.end(JSON.stringify({ name: 'tictac-buddy', version }));
+const sayVersion = (version) => (response) => response.end(JSON.stringify({ name: 'desk-buddy', version }));
 
 test('versions are compared as numbers, not as text', () => {
   assert.equal(isNewerVersion('0.10.0', '0.9.0'), true);
@@ -154,7 +154,7 @@ test('package.json has the address to look at and the message for the agent', ()
   const { version, newVersion } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(isNewerVersion(version, '0.1.0'), true);
   assert.deepEqual(newVersion, {
-    lookAt: 'https://raw.githubusercontent.com/thedarklab-studio/tictac-buddy/main/package.json',
-    tellYourAgent: 'Update my tictac buddy to the newest version from GitHub. Keep my settings and my own scripts, then start it again.',
+    lookAt: 'https://raw.githubusercontent.com/thedarklab-studio/desk-buddy/main/package.json',
+    tellYourAgent: 'Update my desk buddy to the newest version from GitHub. Keep my settings and my own scripts, then start it again.',
   });
 });

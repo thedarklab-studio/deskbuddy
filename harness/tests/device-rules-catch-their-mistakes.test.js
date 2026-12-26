@@ -15,7 +15,7 @@ const CORE = 'src/device/core/capped-log.js';
 const ADAPTER = 'src/device/adapters/real-clock.js';
 
 async function afterMistake(mistake) {
-  const root = mkdtempSync(join(tmpdir(), 'tictac-buddy-harness-device-'));
+  const root = mkdtempSync(join(tmpdir(), 'desk-buddy-harness-device-'));
   cpSync(PROJECT, root, { recursive: true, filter: (path) => !LEAVE_OUT.includes(basename(path)) });
   try {
     mistake(root);
@@ -45,14 +45,14 @@ test('a device core file that reads the time, starts a timer or uses process or 
   assert.deepEqual(Object.keys(mentioned), []);
 });
 
-test('only src/run-tictac-buddy.js may import a device adapter', async () => {
+test('only src/run-desk-buddy.js may import a device adapter', async () => {
   const fromStore = await afterMistake(adding('src/store.js', "import { createRealClock } from './device/adapters/real-clock.js';"));
-  assert.deepEqual(Object.keys(fromStore), ['only-run-tictac-buddy-uses-device-adapters']);
-  assert.match(fromStore['only-run-tictac-buddy-uses-device-adapters'][0].where, /src\/store\.js line \d+/);
-  const fromBin = await afterMistake(adding('bin/tictac-buddy.js', "await import('../src/device/adapters/real-clock.js');"));
-  assert.deepEqual(Object.keys(fromBin), ['only-run-tictac-buddy-uses-device-adapters']);
+  assert.deepEqual(Object.keys(fromStore), ['only-run-desk-buddy-uses-device-adapters']);
+  assert.match(fromStore['only-run-desk-buddy-uses-device-adapters'][0].where, /src\/store\.js line \d+/);
+  const fromBin = await afterMistake(adding('bin/desk-buddy.js', "await import('../src/device/adapters/real-clock.js');"));
+  assert.deepEqual(Object.keys(fromBin), ['only-run-desk-buddy-uses-device-adapters']);
   const fromAnotherAdapter = await afterMistake(adding('src/device/adapters/log-file.js', "import './real-clock.js';"));
-  assert.deepEqual(Object.keys(fromAnotherAdapter), ['only-run-tictac-buddy-uses-device-adapters']);
+  assert.deepEqual(Object.keys(fromAnotherAdapter), ['only-run-desk-buddy-uses-device-adapters']);
 });
 
 test('the core rules look inside src/device too', async () => {

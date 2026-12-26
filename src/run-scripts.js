@@ -33,7 +33,7 @@ export function listScriptNames(folder) {
 
 /**
  * Runs the scripts that are switched on, each apart from the rest (in a
- * worker), so a script that fails, hangs or loops cannot take tictac buddy with
+ * worker), so a script that fails, hangs or loops cannot take desk buddy with
  * it, and stopping a script stops everything it started.
  */
 export function createScriptRunner({ folder, send, takeAway, store, print, problems, whenTheScriptsChange = () => {} }) {

@@ -8,12 +8,12 @@ import { fileURLToPath } from 'node:url';
 import { createSerialPortsOnWindows } from '../../src/device/adapters/serial-ports-on-windows.js';
 
 // The tests that open a real COM port need a virtual null-modem pair, like com0com's:
-// set TICTACBUDDY_TEST_COM_PAIR=COM50,COM51. The adapter opens the first, the other end the second.
+// set DESKBUDDY_TEST_COM_PAIR=COM50,COM51. The adapter opens the first, the other end the second.
 const OTHER_END = fileURLToPath(new URL('./other-end-of-a-com-port.ps1', import.meta.url));
 const ADAPTER = new URL('../../src/device/adapters/serial-ports-on-windows.js', import.meta.url).href;
-const [OUR_END, THEIR_END] = (process.env.TICTACBUDDY_TEST_COM_PAIR ?? '').split(',');
+const [OUR_END, THEIR_END] = (process.env.DESKBUDDY_TEST_COM_PAIR ?? '').split(',');
 const needsAComPortPair = process.platform !== 'win32' ? 'the adapter is only used on Windows'
-  : !THEIR_END ? 'no COM port pair to test with: install a virtual null-modem pair (com0com) and set TICTACBUDDY_TEST_COM_PAIR=COMa,COMb' : false;
+  : !THEIR_END ? 'no COM port pair to test with: install a virtual null-modem pair (com0com) and set DESKBUDDY_TEST_COM_PAIR=COMa,COMb' : false;
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const until = async (isSo, limitMs = 5000) => { for (let waited = 0; waited < limitMs && !isSo(); waited += 10) await sleep(10); };
 const childrenAndPipes = () => process.getActiveResourcesInfo().filter((name) => name === 'ProcessWrap' || name === 'PipeWrap').length;
@@ -173,7 +173,7 @@ const ports = createSerialPortsOnWindows();
 setInterval(() => { for (let time = 0; time < 5; time += 1) ports.listPortsThatMightBeTheBoard(); }, 20);
 console.log('looking');`;
   for (let round = 0; round < 5; round += 1) {
-    const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-folder-'));
+    const folder = mkdtempSync(join(tmpdir(), 'desk-buddy-folder-'));
     const child = spawn(process.execPath, ['--input-type=module', '-e', program], { cwd: folder, stdio: ['ignore', 'pipe', 'inherit'] });
     await new Promise((resolve) => child.stdout.once('data', resolve));
     await sleep(300);

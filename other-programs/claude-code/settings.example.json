@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js working"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js working"
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js working"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js working"
           }
         ]
       }
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js working"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js working"
           }
         ]
       }
@@ -38,7 +38,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js working"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js working"
           }
         ]
       }
@@ -49,7 +49,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js needs-you"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js needs-you"
           }
         ]
       }
@@ -60,7 +60,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js working"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js working"
           }
         ]
       }
@@ -70,7 +70,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js needs-you"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js needs-you"
           }
         ]
       }
@@ -81,7 +81,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js needs-you"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js needs-you"
           }
         ]
       },
@@ -90,7 +90,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js done"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js done"
           }
         ]
       }
@@ -100,7 +100,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /path/to/tictac-buddy/other-programs/claude-code/claude-code-hook.js done"
+            "command": "node /path/to/desk-buddy/other-programs/claude-code/claude-code-hook.js done"
           }
         ]
       }

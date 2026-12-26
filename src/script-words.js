@@ -76,7 +76,7 @@ export function readTheWordsOfTheScripts(folder, scripts) {
   return Object.fromEntries(Object.entries(scripts).map(([name, settings]) => [name, readTheWords(readTheFileOf(folder, name), Object.keys(settings ?? {}))]));
 }
 
-/** Something tictac buddy says about a script, with the words on its card instead of the names in settings.json. */
+/** Something desk buddy says about a script, with the words on its card instead of the names in settings.json. */
 export function inTheWordsOfTheScripts(text, scriptWords) {
   const wordsOf = (name) => (Object.hasOwn(scriptWords, name) ? scriptWords[name] : { title: '', labels: {} });
   return text

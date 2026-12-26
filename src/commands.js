@@ -3,14 +3,14 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { listFacePacks } from './load-faces.js';
 import { DEFAULT_PORT } from './local-server.js';
-import { loadEverything, runTictacBuddy } from './run-tictac-buddy.js';
+import { loadEverything, runDeskBuddy } from './run-desk-buddy.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SEND_TIMEOUT_MS = 1500;
 
-const RUN = 'node bin/tictac-buddy.js';
+const RUN = 'node bin/desk-buddy.js';
 
-const HELP = `tictac buddy: an open source buddy for your desk that is easy to extend and customize.
+const HELP = `desk buddy: open source, and easy to extend and customize.
 
   ${RUN} start
       Start it. Opens a preview at http://localhost:${DEFAULT_PORT}, with the settings.
@@ -45,7 +45,7 @@ async function sendEvent(event, { text = '', icon = '', source = '', quiet = fal
     if (result.warning) say(result.warning);
     return result.ok || quiet ? 0 : 1;
   } catch {
-    say(`Tictac buddy is not running. Start it first with: ${RUN} start`);
+    say(`Desk buddy is not running. Start it first with: ${RUN} start`);
     return quiet ? 0 : 1;
   }
 }
@@ -57,7 +57,7 @@ async function pressTheButton(heldSeconds, twice = false) {
     console.log(started ? `The button started "${started}".` : 'That press is set to nothing. Change it on the preview page or under "button" in settings.json.');
     return 0;
   } catch {
-    console.error(`Tictac buddy is not running. Start it first with: ${RUN} start`);
+    console.error(`Desk buddy is not running. Start it first with: ${RUN} start`);
     return 1;
   }
 }
@@ -71,7 +71,7 @@ export async function runCommand(args) {
   });
   const [command, event] = positionals;
   try {
-    if (command === 'start') return await runTictacBuddy(ROOT);
+    if (command === 'start') return await runDeskBuddy(ROOT);
     if (command === 'send') return await sendEvent(event, values);
     if (command === 'press') return await pressTheButton(values.held, values.twice === true);
     if (command === 'events') { console.log([...loadEverything(ROOT).events.keys()].join('\n')); return 0; }
@@ -87,7 +87,7 @@ export async function runCommand(args) {
     console.log(HELP);
     return command && command !== 'help' ? 1 : 0;
   } catch (error) {
-    console.error(`tictac buddy: ${error.message}`);
+    console.error(`desk buddy: ${error.message}`);
     return 1;
   }
 }

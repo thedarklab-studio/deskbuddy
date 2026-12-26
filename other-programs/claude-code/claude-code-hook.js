@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { fileURLToPath } from 'node:url';
 
-const TICTACBUDDY = 'http://127.0.0.1:4747/event';
+const DESKBUDDY = 'http://127.0.0.1:4747/event';
 const SEND_TIMEOUT_MS = 1000;
 const READ_TIMEOUT_MS = 500;
 const TOOLS_THAT_ASK = ['AskUserQuestion', 'ExitPlanMode'];
@@ -35,7 +35,7 @@ const runDirectly = process.argv[1] === fileURLToPath(import.meta.url);
 if (runDirectly && process.argv[2]) {
   const event = turnMessageIntoEvent(process.argv[2], await readMessageFromClaudeCode());
   try {
-    await fetch(TICTACBUDDY, { method: 'POST', body: JSON.stringify(event), signal: AbortSignal.timeout(SEND_TIMEOUT_MS) });
+    await fetch(DESKBUDDY, { method: 'POST', body: JSON.stringify(event), signal: AbortSignal.timeout(SEND_TIMEOUT_MS) });
   } catch {
   }
 }

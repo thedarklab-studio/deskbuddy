@@ -1,4 +1,4 @@
-// Runs tictac buddy itself for a moment, in a copy of the project, and looks at
+// Runs desk buddy itself for a moment, in a copy of the project, and looks at
 // the screen. The other rules read files. This one finds what only shows
 // when the program runs: it does not start, it will not stop, something
 // covers the idle face when nothing has happened, or a script has an error
@@ -12,12 +12,12 @@ import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson } from '../read-the-project.js';
 
-const RUN_APART = join(dirname(fileURLToPath(import.meta.url)), '..', 'run-tictac-buddy-apart.cjs');
+const RUN_APART = join(dirname(fileURLToPath(import.meta.url)), '..', 'run-desk-buddy-apart.cjs');
 const LEAVE_OUT = ['.git', 'node_modules', 'secrets.json', 'store.json']; // like a fresh install
 const IDLE = 'idle';
-const SPEED = 30; // tictac buddy's clock runs 30 times faster while it is checked
-const LOOK_AFTER_SECONDS = 30; // on tictac buddy's clock, so one real second
-const USE_FOR_SECONDS = 75; // on tictac buddy's clock: long enough for a once-a-minute timer to run
+const SPEED = 30; // desk buddy's clock runs 30 times faster while it is checked
+const LOOK_AFTER_SECONDS = 30; // on desk buddy's clock, so one real second
+const USE_FOR_SECONDS = 75; // on desk buddy's clock: long enough for a once-a-minute timer to run
 const START_LIMIT_MS = 5000;
 const STOP_LIMIT_MS = 3000;
 const CAN_PRESS_CTRL_C = process.platform !== 'win32'; // Windows cannot send Ctrl+C to another program
@@ -49,7 +49,7 @@ function findSparePort() {
 
 /** A copy of the project like a fresh install, with only these scripts switched on. */
 function copyWithScriptsOn(root, scriptsOn) {
-  const copy = mkdtempSync(join(tmpdir(), 'tictac-buddy-check-'));
+  const copy = mkdtempSync(join(tmpdir(), 'desk-buddy-check-'));
   cpSync(root, copy, { recursive: true, filter: (path) => !LEAVE_OUT.includes(basename(path)) });
   const settings = readJson(copy, 'settings.json').data ?? {};
   const scripts = Object.fromEntries(Object.entries(settings.scripts ?? {}).map(([name, options]) => [name, { ...options, on: scriptsOn.includes(name) }]));
@@ -57,7 +57,7 @@ function copyWithScriptsOn(root, scriptsOn) {
   return copy;
 }
 
-/** Ask a running tictac buddy what is on its screen: { face, text, icon }, or null when it does not answer. */
+/** Ask a running desk buddy what is on its screen: { face, text, icon }, or null when it does not answer. */
 async function askWhatIsShowing(port) {
   try {
     const response = await fetch(`http://127.0.0.1:${port}/state`, { signal: AbortSignal.timeout(500) });
@@ -67,11 +67,11 @@ async function askWhatIsShowing(port) {
   }
 }
 
-/** Start tictac buddy in the copy. What it prints, and when it exits, is written down as it happens. */
+/** Start desk buddy in the copy. What it prints, and when it exits, is written down as it happens. */
 function startInCopy(copy, port) {
-  const child = spawn(process.execPath, ['--require', RUN_APART, join('bin', 'tictac-buddy.js'), 'start'], {
+  const child = spawn(process.execPath, ['--require', RUN_APART, join('bin', 'desk-buddy.js'), 'start'], {
     cwd: copy,
-    env: { ...process.env, TICTACBUDDY_CHECK_PORT: String(port), TICTACBUDDY_CHECK_CLOCK: tomorrowAtTen(), TICTACBUDDY_CHECK_SPEED: String(SPEED) },
+    env: { ...process.env, DESKBUDDY_CHECK_PORT: String(port), DESKBUDDY_CHECK_CLOCK: tomorrowAtTen(), DESKBUDDY_CHECK_SPEED: String(SPEED) },
   });
   const running = { child, output: '', exitCode: undefined };
   child.stdout.on('data', (chunk) => { running.output += chunk; });
@@ -133,16 +133,16 @@ function findWhereInTheProject(lines, copyName) {
   return null;
 }
 
-/** The error tictac buddy printed, in one line, and where it came from. */
+/** The error desk buddy printed, in one line, and where it came from. */
 function describeTheError(output, copyName) {
   const lines = output.split('\n').map((line) => line.trim()).filter(Boolean);
   const thrown = lines.filter((line) => /^(\[cause\]: )?\w*Error\b/.test(line)).slice(0, 2).map((line) => line.replace(/^\[cause\]: \w*Error: /, 'cause: '));
-  const logged = lines.filter((line) => line.startsWith('tictac buddy: ')).at(-1);
+  const logged = lines.filter((line) => line.startsWith('desk buddy: ')).at(-1);
   const message = (thrown.length ? thrown.join(', ') : logged ?? lines.at(-1) ?? 'it printed nothing').slice(0, 300);
   return { message, where: findWhereInTheProject(lines, copyName) };
 }
 
-/** Run tictac buddy in a fresh copy with these scripts on, look at it, stop it, and clean up. */
+/** Run desk buddy in a fresh copy with these scripts on, look at it, stop it, and clean up. */
 async function runForAMoment(root, scriptsOn) {
   const copy = copyWithScriptsOn(root, scriptsOn);
   const port = await findSparePort();
@@ -160,22 +160,22 @@ async function runForAMoment(root, scriptsOn) {
 const describeScreen = (showing) => (showing ? `the ${showing.face} face${showing.text ? ` with "${showing.text}"` : ''}` : 'nothing (it stopped answering)');
 
 function whyItDidNotRun({ exitCode, error }) {
-  const where = error.where ?? 'node bin/tictac-buddy.js start';
+  const where = error.where ?? 'node bin/desk-buddy.js start';
   if (exitCode === undefined) {
-    return { where, problem: `did not answer within ${START_LIMIT_MS / 1000} seconds of starting (it printed: ${error.message})`, fix: 'Once it has started, tictac buddy must answer GET /state. Read what it printed and fix the code it points to.' };
+    return { where, problem: `did not answer within ${START_LIMIT_MS / 1000} seconds of starting (it printed: ${error.message})`, fix: 'Once it has started, desk buddy must answer GET /state. Read what it printed and fix the code it points to.' };
   }
-  return { where, problem: `stopped by itself: ${error.message}`, fix: 'Fix the code it points to. The check runs tictac buddy with the internet off, so every request fails: a script must catch that and log() it.' };
+  return { where, problem: `stopped by itself: ${error.message}`, fix: 'Fix the code it points to. The check runs desk buddy with the internet off, so every request fails: a script must catch that and log() it.' };
 }
 
 function whyItDidNotStop({ stopping, error }) {
   return {
-    where: error.where ?? 'node bin/tictac-buddy.js start',
+    where: error.where ?? 'node bin/desk-buddy.js start',
     problem: stopping === 'did not stop' ? `was still running ${STOP_LIMIT_MS / 1000} seconds after Ctrl+C` : `stopped with an error on Ctrl+C: ${error.message}`,
-    fix: 'Tictac buddy stops every script by itself, so this is in src/: read what it printed and fix the code it points to.',
+    fix: 'Desk buddy stops every script by itself, so this is in src/: read what it printed and fix the code it points to.',
   };
 }
 
-/** What tictac buddy listed under Problems while it was used, as problems of the check. */
+/** What desk buddy listed under Problems while it was used, as problems of the check. */
 function whatItListed(listed) {
   return listed.map(({ about, text }) => {
     const script = about.match(/^The script "(.+)"$/)?.[1];
@@ -189,29 +189,29 @@ function whatItListed(listed) {
   });
 }
 
-/** Something covers idle. Run again to find what: tictac buddy with no script on, then each script alone. */
+/** Something covers idle. Run again to find what: desk buddy with no script on, then each script alone. */
 async function findWhatCoversIdle(root, scripts) {
   const withEveryScriptOff = await runForAMoment(root, []);
   if (!withEveryScriptOff.showing?.resting) {
-    return [{ where: 'src/', problem: `with every script off, tictac buddy shows ${describeScreen(withEveryScriptOff.showing)} ${LOOK_AFTER_SECONDS} seconds after it starts, though nothing was sent to it`, fix: COVERS_IDLE_FIX }];
+    return [{ where: 'src/', problem: `with every script off, desk buddy shows ${describeScreen(withEveryScriptOff.showing)} ${LOOK_AFTER_SECONDS} seconds after it starts, though nothing was sent to it`, fix: COVERS_IDLE_FIX }];
   }
   const alone = await Promise.all(scripts.map(async (name) => ({ name, run: await runForAMoment(root, [name]) })));
   const culprits = alone.filter(({ run }) => !run.showing?.resting);
   if (culprits.length === 0) {
-    return [{ where: 'scripts/', problem: 'together, the scripts keep tictac buddy off the idle face though nothing has happened', fix: COVERS_IDLE_FIX }];
+    return [{ where: 'scripts/', problem: 'together, the scripts keep desk buddy off the idle face though nothing has happened', fix: COVERS_IDLE_FIX }];
   }
   return culprits.map(({ name, run }) => ({
     where: `scripts/${name}.js`,
-    problem: `makes tictac buddy show ${describeScreen(run.showing)} ${LOOK_AFTER_SECONDS} seconds after it starts, though nothing has happened`,
+    problem: `makes desk buddy show ${describeScreen(run.showing)} ${LOOK_AFTER_SECONDS} seconds after it starts, though nothing has happened`,
     fix: COVERS_IDLE_FIX,
   }));
 }
 
 export const rule = {
   id: 'starts-and-rests-on-idle',
-  runsTictacBuddy: true,
-  says: `Tictac buddy starts, leaves the face free ${LOOK_AFTER_SECONDS} seconds later when nothing was sent to it, lists no problem when the button is pressed, an event arrives and a minute passes, and stops on Ctrl+C. It runs in a copy of the project, like a fresh install: every script on, no secrets.json, the internet off, the clock at 10:00 and running fast.`,
-  why: 'The other rules read files. Some mistakes only show when tictac buddy runs: it does not start, a script has an error when a request fails or the button is pressed, or a script covers the idle face for good, so the buddy looks busy when nothing is happening.',
+  runsDeskBuddy: true,
+  says: `Desk buddy starts, leaves the face free ${LOOK_AFTER_SECONDS} seconds later when nothing was sent to it, lists no problem when the button is pressed, an event arrives and a minute passes, and stops on Ctrl+C. It runs in a copy of the project, like a fresh install: every script on, no secrets.json, the internet off, the clock at 10:00 and running fast.`,
+  why: 'The other rules read files. Some mistakes only show when desk buddy runs: it does not start, a script has an error when a request fails or the button is pressed, or a script covers the idle face for good, so the buddy looks busy when nothing is happening.',
   async check({ root }) {
     const scripts = findScripts(root);
     const run = await runForAMoment(root, scripts);

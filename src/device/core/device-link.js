@@ -19,7 +19,7 @@ const LONGEST_WAIT_FOR_SHOWING_MS = 2000;
 const EACH_ROUND_TRIP_COUNTS_FOR = 1 / 4;
 const SAY_STILL_HERE_EVERY_MS = 1000;
 const GONE_AFTER_SILENCE_MS = 3000;
-const ABOUT_THE_BOARD = 'Your tictac buddy';
+const ABOUT_THE_BOARD = 'Your desk buddy';
 const A_FRESH_START = 0;
 
 const nameOr = (names, value) => names[value] ?? value;
@@ -46,7 +46,7 @@ export function createDeviceLink({ serialPorts, clock, log, problems, pressButto
   let everConnected = false;
   let statusTold = NO_DEVICE_TEXT;
 
-  const status = () => (connected ? { connected: true, text: `Connected to your tictac buddy on ${connected.path}` } : { connected: false, text: NO_DEVICE_TEXT });
+  const status = () => (connected ? { connected: true, text: `Connected to your desk buddy on ${connected.path}` } : { connected: false, text: NO_DEVICE_TEXT });
 
   function tellTheStatusIfItChanged() {
     const now = status();

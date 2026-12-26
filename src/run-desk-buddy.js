@@ -50,24 +50,24 @@ function startWatching(root, whenEdited, print) {
   try {
     return watchForEdits(root, { files: ['settings.json', 'secrets.json'], folders: ['scripts', 'faces', 'icons'] }, whenEdited);
   } catch (error) {
-    print(`cannot notice files you edit while it runs (${error.message}). Stop and start tictac buddy after you edit one.`);
+    print(`cannot notice files you edit while it runs (${error.message}). Stop and start desk buddy after you edit one.`);
     return () => {};
   }
 }
 
 export const loadEverything = (root) => checkEverything(root, loadSettings(root));
 
-/** Run tictac buddy until Ctrl+C. A setting changed on the page is checked, saved and used straight away: nothing else stops or starts again. */
-export async function runTictacBuddy(root) {
-  const print = (text) => console.error(`tictac buddy: ${text}`);
+/** Run desk buddy until Ctrl+C. A setting changed on the page is checked, saved and used straight away: nothing else stops or starts again. */
+export async function runDeskBuddy(root) {
+  const print = (text) => console.error(`desk buddy: ${text}`);
   const clock = createRealClock();
   const logFile = createLogFile({
     folder: join(root, 'logs'),
-    whenItCannotWrite: (code) => problems.add(THE_LOG_FILE, `logs/tictac-buddy.log cannot be written (${code}), so tictac buddy carries on without its log.`),
+    whenItCannotWrite: (code) => problems.add(THE_LOG_FILE, `logs/desk-buddy.log cannot be written (${code}), so desk buddy carries on without its log.`),
   });
   const log = createCappedLog({ file: logFile, clock });
   const problems = createProblemList(print, writeProblemsInTheLog(log));
-  const noteAnErrorInTictacBuddyItself = (error) => problems.add('Tictac buddy', `had an error: ${String(error?.stack ?? error).split('\n').slice(0, 2).join(' ')}`);
+  const noteAnErrorInDeskBuddyItself = (error) => problems.add('Desk buddy', `had an error: ${String(error?.stack ?? error).split('\n').slice(0, 2).join(' ')}`);
   let now = loadEverything(root);
   const newVersionLookout = createNewVersionLookout(root);
   const preview = createBrowserPreview({
@@ -126,7 +126,7 @@ export async function runTictacBuddy(root) {
     try {
       now = loadEverything(root);
     } catch (error) {
-      problems.add(WHAT_YOU_EDITED, `cannot be used, so tictac buddy keeps what it had. ${error.message}`);
+      problems.add(WHAT_YOU_EDITED, `cannot be used, so desk buddy keeps what it had. ${error.message}`);
       return;
     }
     problems.solved(WHAT_YOU_EDITED);
@@ -165,9 +165,9 @@ export async function runTictacBuddy(root) {
   }
   const stopWatching = startWatching(root, useWhatWasEditedByHand, print);
   newVersionLookout.start();
-  process.on('uncaughtException', noteAnErrorInTictacBuddyItself);
-  process.on('unhandledRejection', noteAnErrorInTictacBuddyItself);
-  console.log(`Tictac buddy is running. Open http://localhost:${DEFAULT_PORT} to see the face and change settings.`);
+  process.on('uncaughtException', noteAnErrorInDeskBuddyItself);
+  process.on('unhandledRejection', noteAnErrorInDeskBuddyItself);
+  console.log(`Desk buddy is running. Open http://localhost:${DEFAULT_PORT} to see the face and change settings.`);
   console.log(`${deviceLink.status().text} Press Ctrl+C to stop.`);
   if (scripts.namesRunning().length) console.log(`Scripts running: ${scripts.namesRunning().join(', ')}. Switch them off on the preview page or in settings.json.`);
 

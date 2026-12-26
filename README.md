@@ -1,11 +1,11 @@
-# Tictac buddy
+# Desk buddy
 
-An open source buddy for your desk that is easy to extend and customize. Make it react to anything on your computer.
+Open source, and easy to extend and customize. Make it react to anything on your computer.
 
 This is the program that runs on the computer. It shows the face in a
 preview in your browser, so you can try everything with no device. When the
-tictac buddy itself is plugged in over USB, on a Mac, on Linux or on Windows, the
-program finds it and shows the same face on it. See "The tictac buddy on your desk" below.
+desk buddy itself is plugged in over USB, on a Mac, on Linux or on Windows, the
+program finds it and shows the same face on it. See "Your desk buddy over USB" below.
 
 ## Try it
 
@@ -15,7 +15,7 @@ program finds it and shows the same face on it. See "The tictac buddy on your de
 2. In this folder, start it:
 
    ```
-   node bin/tictac-buddy.js start
+   node bin/desk-buddy.js start
    ```
 
 3. Open http://localhost:4747. You see the face, and a button for each event.
@@ -24,53 +24,53 @@ program finds it and shows the same face on it. See "The tictac buddy on your de
 4. In a second terminal, tell it something happened:
 
    ```
-   node bin/tictac-buddy.js send working
+   node bin/desk-buddy.js send working
    ```
 
    It answers with the same line: `working is showing now.`
 
-## The tictac buddy on your desk
+## Your desk buddy over USB
 
-Without your tictac buddy plugged in, everything works in the preview. The
+Without your desk buddy plugged in, everything works in the preview. The
 terminal and the page say:
 
 ```
 No device found. Is the USB cable plugged in?
 ```
 
-The program keeps looking, once a second. Plug your tictac buddy in and within
-about 2 seconds they say `Connected to your tictac buddy on /dev/cu.usbmodem101`
-(the name of the port differs), and the face shows on your tictac buddy too.
+The program keeps looking, once a second. Plug your desk buddy in and within
+about 2 seconds they say `Connected to your desk buddy on /dev/cu.usbmodem101`
+(the name of the port differs), and the face shows on your desk buddy too.
 Pull the cable out and they say "No device found" again; plug it back in
-and it is found again. If the program stops, your tictac buddy shows its own
-idle face after 5 seconds. If your tictac buddy starts again by itself,
-the program notices and sends the face again. It finds your tictac buddy on a
+and it is found again. If the program stops, your desk buddy shows its own
+idle face after 5 seconds. If your desk buddy starts again by itself,
+the program notices and sends the face again. It finds your desk buddy on a
 Mac, on Linux and on Windows (there the port is called something like
 `COM3`, and Windows PowerShell, which comes with Windows, passes the bytes
 on); on other computers it says "No device found". On Windows this is
 tested only against a pretend port pair, never yet with the real USB cable.
 
-What happened with your tictac buddy goes in `logs/tictac-buddy.log`: when it
-was found and lost, and your tictac buddy's own notes. The log never passes
-1 MB. When it is full it becomes `logs/tictac-buddy.log.1` and a new one
+What happened with your desk buddy goes in `logs/desk-buddy.log`: when it
+was found and lost, and your desk buddy's own notes. The log never passes
+1 MB. When it is full it becomes `logs/desk-buddy.log.1` and a new one
 starts, so there are never more than these two files.
 
 Two problems can show under Problems:
 
 - **"... is not confirming the pictures it is sent, so its screen may not
-  be connected."** Your tictac buddy answers, but never says it drew the face.
+  be connected."** Your desk buddy answers, but never says it drew the face.
   The program sends the newest face again every 2 seconds. Check the four
-  wires of the screen, then unplug your tictac buddy and plug it back in. The
+  wires of the screen, then unplug your desk buddy and plug it back in. The
   problem goes away by itself as soon as a face is drawn.
 - **"... has a screen of 128 x 32 pixels, but the faces are 128 x 64 ..."**
-  Your tictac buddy has a different screen, so it shows none of the faces.
+  Your desk buddy has a different screen, so it shows none of the faces.
   Use a 128 x 64 screen.
 
 ## When there is a new version
 
 The page says "There is a new version." at the top, with a message to copy to
 your coding agent, which then updates it and keeps your settings and your own
-scripts. Tictac buddy never updates by itself. It looks when it starts and then
+scripts. Desk buddy never updates by itself. It looks when it starts and then
 once a day, by reading the version number in `package.json` on GitHub, and
 sends nothing about you or your computer. If you remove `"newVersion"` from
 `package.json`, it never looks and you get no notice.
@@ -94,7 +94,7 @@ them, the page says why in the script's own words, keeps the old value and
 the script keeps running as it was. The others keep running.
 
 The same goes for a file you edit by hand, or that your coding agent
-edits: settings, a script, a face, an icon. Tictac buddy notices and uses it.
+edits: settings, a script, a face, an icon. Desk buddy notices and uses it.
 If what you saved cannot be used, it says so under Problems and keeps what
 it had.
 
@@ -121,13 +121,13 @@ to delete those two lines.
 
 Out of the box a short press starts a 30 minute focus timer with a 5
 minute break after it, and a second press stops it. Press the button on the
-tictac buddy, or the one on the page (hold the mouse down to hold it; the
+desk buddy, or the one on the page (hold the mouse down to hold it; the
 page says what the press did), or run:
 
 ```
-node bin/tictac-buddy.js press
-node bin/tictac-buddy.js press --twice
-node bin/tictac-buddy.js press --held 2
+node bin/desk-buddy.js press
+node bin/desk-buddy.js press --twice
+node bin/desk-buddy.js press --held 2
 ```
 
 A double press is two short presses within `doublePressWithinSeconds`.
@@ -150,7 +150,7 @@ and how it looks.
 ```
 
 Without `"seconds"` it shows until its source sends something else.
-Then run `node bin/tictac-buddy.js send coffee`.
+Then run `node bin/desk-buddy.js send coffee`.
 
 ## Show text with a face
 
@@ -158,7 +158,7 @@ An event can carry a line of text. The face moves up and the text shows
 along the bottom. About 21 characters fit; longer text scrolls.
 
 ```
-node bin/tictac-buddy.js send needs-you --text "Allow npm install?"
+node bin/desk-buddy.js send needs-you --text "Allow npm install?"
 ```
 
 The text is on your desk for anyone to read. To keep an event to its face
@@ -188,7 +188,7 @@ do, so you can see who is asking. An event can also name one in
 `settings.json` with `"icon": "youtube"`.
 
 ```
-node bin/tictac-buddy.js send needs-you --text "Allow npm install?" --icon claude
+node bin/desk-buddy.js send needs-you --text "Allow npm install?" --icon claude
 ```
 
 Icons live in the `icons` folder, one file each: 11 rows of 11 characters,
@@ -232,7 +232,7 @@ price, a count. Big text goes alone: no face, and no icon in the top row.
 
 ## When several things happen at once
 
-Tictac buddy remembers what each source (Claude Code, a script, ...) last
+Desk buddy remembers what each source (Claude Code, a script, ...) last
 said, and shows the most urgent:
 
 1. An event with `"urgent": true`, like `needs-you`. Nothing covers it.
@@ -319,7 +319,7 @@ which also takes `@name` or the channel's code that starts with UC.
 Anything that can run one command can tell the buddy what happened:
 
 ```
-node bin/tictac-buddy.js send needs-you
+node bin/desk-buddy.js send needs-you
 ```
 
 or send one request from any language:
@@ -352,14 +352,14 @@ on your computer even if you share the project.
 ## Commands
 
 ```
-node bin/tictac-buddy.js start           start it and the preview
-node bin/tictac-buddy.js send <event>    say that something happened, and hear whether it shows
-node bin/tictac-buddy.js press           press the button (--held 2 to hold it)
-node bin/tictac-buddy.js events          list the events it can show
-node bin/tictac-buddy.js faces           list the faces
-node bin/tictac-buddy.js icons           list the icons
-node bin/tictac-buddy.js packs           list the face packs
-node bin/tictac-buddy.js help            show this list
+node bin/desk-buddy.js start           start it and the preview
+node bin/desk-buddy.js send <event>    say that something happened, and hear whether it shows
+node bin/desk-buddy.js press           press the button (--held 2 to hold it)
+node bin/desk-buddy.js events          list the events it can show
+node bin/desk-buddy.js faces           list the faces
+node bin/desk-buddy.js icons           list the icons
+node bin/desk-buddy.js packs           list the face packs
+node bin/desk-buddy.js help            show this list
 ```
 
 ## The harness: change it without breaking it
@@ -377,4 +377,4 @@ agent, exactly what is wrong and how to fix it. See `harness/README.md`.
 node --test
 ```
 
-Tests need Node 20 or newer. Running tictac buddy needs Node 18.3 or newer.
+Tests need Node 20 or newer. Running desk buddy needs Node 18.3 or newer.

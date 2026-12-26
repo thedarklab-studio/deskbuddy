@@ -47,7 +47,7 @@ test('a setting whose name starts with a capital is known when it is in the sett
 });
 
 test('the words are read from the text of the file: the script is never run, and one that cannot be read has no words', () => {
-  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-words-'));
+  const folder = mkdtempSync(join(tmpdir(), 'desk-buddy-words-'));
   writeFileSync(join(folder, 'tea.js'), `${TEA_COMMENT}throw new Error('never run'); this is not code`);
   mkdirSync(join(folder, 'in-a-folder'));
   writeFileSync(join(folder, 'in-a-folder', 'in-a-folder.js'), '// In a folder');

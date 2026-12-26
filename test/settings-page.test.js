@@ -61,7 +61,7 @@ test('text from the settings file cannot break out of the page', () => {
 });
 
 test('saving writes settings.json only, readable again, and never the secrets', () => {
-  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-save-'));
+  const folder = mkdtempSync(join(tmpdir(), 'desk-buddy-save-'));
   try {
     writeFileSync(join(folder, 'settings.json'), JSON.stringify({ minutesBeforeSleep: 10 }));
     writeFileSync(join(folder, 'secrets.json'), JSON.stringify({ apiKey: 'secret' }));

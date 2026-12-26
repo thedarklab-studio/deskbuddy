@@ -19,7 +19,7 @@ async function waitForTheFace(buddy, name) {
 }
 
 test('a script that is stopped leaves the screen, also when a program with the same name is switched off', async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-scripts-'));
+  const folder = mkdtempSync(join(tmpdir(), 'desk-buddy-scripts-'));
   writeFileSync(join(folder, 'claude.js'), "export function start({ send }) { send('working'); }");
   const buddy = new Buddy({ faces: new Map(FACES.map((name) => [name, face(name)])), events: checkEvents({ working: { face: 'working' } }, FACES, []), switchedOffPrograms: new Set(['claude']), displays: [] });
   const runner = createScriptRunner({ folder, send: (event, details) => buddy.handleEvent(event, details), store: createStore(join(folder, 'store.json')), print: () => {}, problems: createProblemList() });

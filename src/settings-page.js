@@ -207,7 +207,7 @@ ${problems.length ? `<ul id="problems">${problems.map(({ about, text }) => `<li>
 ${groups.map(drawGroup).join('\n')}
 ${section('Button', 'What each press does (if you connected a button to your buddy).', buttonBoxes.length ? `<div class="card">${buttonBoxes.map(draw).join('')}</div>` : '')}
 ${section('Events', 'How each event looks. Open one to change it.', namesIn('events').map(drawEvent).join(''))}
-${section('Scripts', 'What tictac buddy does by itself.', namesIn('scripts').map(drawScript).join('\n'))}
-${section('Other programs', 'Programs that tell tictac buddy what they are doing.', [...namesIn('otherPrograms').map(drawOtherProgram), ...foldersWithoutASwitch.map(drawFolderWithoutASwitch)].join('\n'))}
+${section('Scripts', 'What desk buddy does by itself.', namesIn('scripts').map(drawScript).join('\n'))}
+${section('Other programs', 'Programs that tell desk buddy what they are doing.', [...namesIn('otherPrograms').map(drawOtherProgram), ...foldersWithoutASwitch.map(drawFolderWithoutASwitch)].join('\n'))}
 </section><p id="settings-saved" role="status"></p><script>${SCRIPT_FOR_THE_PAGE}</script>`;
 }

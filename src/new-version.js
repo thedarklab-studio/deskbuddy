@@ -38,7 +38,7 @@ async function askForTheNewestVersion(address, signal) {
 }
 
 /**
- * Looks for a newer version when tictac buddy starts, and then once a day.
+ * Looks for a newer version when desk buddy starts, and then once a day.
  * Where to look and what to tell the agent are under "newVersion" in
  * package.json: without them it never looks. Only the number in the answer is
  * used. A look that fails changes nothing: the next one is a day later.

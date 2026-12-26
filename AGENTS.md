@@ -1,6 +1,6 @@
 # For coding agents
 
-You are extending tictac buddy. Read this file first; it is the whole map.
+You are extending desk buddy. Read this file first; it is the whole map.
 
 ## Before you build: ask
 
@@ -19,55 +19,63 @@ sentence what you will build, then build it.
 
 ## To set it up for a person
 
-Do this when the person asks you to set tictac buddy up, to start it, or says
-their tictac buddy shows nothing. They do not use a terminal: you run every
+Do this when the person asks you to set desk buddy up, to start it, or says
+their desk buddy shows nothing. They do not use a terminal: you run every
 command, and you tell them what happened in plain words.
 
 1. **Node.** Run `node -v`. It must say `v18.3` or higher. If Node is
    missing or older, tell the person and ask before you install anything.
-2. **The folder.** If tictac buddy is not on this computer yet, download
-   `https://github.com/thedarklab-studio/tictac-buddy` into a folder named
-   `tictac-buddy` in the person's Documents, or where they say. Work in that
-   folder from then on.
+2. **The folder.** If desk buddy is not on this computer yet, download
+   `https://github.com/thedarklab-studio/desk-buddy` into a folder named
+   `desk-buddy` in the person's Documents, or where they say. Work in that
+   folder from then on. It may be in a folder `tictac-buddy`, its old name:
+   never download a second one. If that has `bin/tictac-buddy.js` in it, do
+   "To update" there first.
 3. **Is it running already?** Ask `http://localhost:4747/state`. If it
    answers, the program is running: never start a second one, because only
-   one program can talk to the tictac buddy at a time.
-4. **Start it.** `node bin/tictac-buddy.js start`. It runs until it is
+   one program can talk to the desk buddy at a time.
+4. **Start it.** `node bin/desk-buddy.js start`. It runs until it is
    stopped, so start it in a way that keeps it running after you are done
    and does not hold up your own work.
-5. **Check the tictac buddy.** `http://localhost:4747/state` says whether it
+5. **Check the desk buddy.** `http://localhost:4747/state` says whether it
    is connected. When it is not, read the last lines of
-   `logs/tictac-buddy.log`:
+   `logs/desk-buddy.log`:
 
    | The log says | What it means | What to do |
    |---|---|---|
    | `found  port=...` | It is connected | Nothing. Tell the person |
-   | nothing about a port | No tictac buddy is plugged in | Ask the person to plug in the USB cable. A charge-only cable does not work |
+   | nothing about a port | No desk buddy is plugged in | Ask the person to plug in the USB cable. A charge-only cable does not work |
    | `not-the-board ... why=cannot-open` | Something else holds the port | Ask the person to close the install page at thedarklab.studio in their browser. Look for a second copy of this program and stop it |
    | `screen-did-not-answer` | The board runs but cannot reach its screen | Ask the person to push the four screen wires fully on, then unplug and replug the USB cable |
    | `pictures-not-confirmed` | The same: the screen is not drawing | The same |
 
-   A board that was never set up has no tictac buddy on it yet. The
+   A board that was never set up has no desk buddy on it yet. The
    person puts it on with the install button at
-   `https://thedarklab.studio/tictacbuddy`, in Chrome or Edge. You cannot do
+   `https://thedarklab.studio/deskbuddy`, in Chrome or Edge. You cannot do
    that step for them.
 6. **Tell the person**, in two or three sentences: that it is running,
-   whether the tictac buddy is connected, and that
+   whether the desk buddy is connected, and that
    `http://localhost:4747` shows the face and every setting.
 
 Setting it up never needs a change to `src/`, `harness/` or `test/`.
 
 ## To update
 
-Do this when the person asks for the newest version of their tictac buddy.
-You run every command, in their tictac buddy folder, the one with
+Do this when the person asks for the newest version of their desk buddy.
+You run every command, in their desk buddy folder, the one with
 `settings.json`. On Windows use PowerShell, and write `curl.exe` for `curl`.
 Only an update may change `src/`, `harness/` and `test/`.
 
-1. **Make a backup.** If `../tictac-buddy-backup` is there already, first
-   rename that old one to a free name, such as `../tictac-buddy-backup-1`.
-   - Mac, Linux: `cp -Rp . ../tictac-buddy-backup`
-   - Windows: `robocopy . ..\tictac-buddy-backup /E` (for every `robocopy`,
+Desk buddy was called tictac buddy before version 0.3.0. Is there a file
+`bin/tictac-buddy.js`, here or in the backup you just made? Then this is an
+**old copy**, and some steps say what to do extra. Keep the folder's own
+name, also when it is `tictac-buddy`: Claude Code and other programs find it
+by that name.
+
+1. **Make a backup.** If `../desk-buddy-backup` is there already, first
+   rename that old one to a free name, such as `../desk-buddy-backup-1`.
+   - Mac, Linux: `cp -Rp . ../desk-buddy-backup`
+   - Windows: `robocopy . ..\desk-buddy-backup /E` (for every `robocopy`,
      an exit code under 8 means it worked)
 2. **Is there a folder `.git`?** Yes: do step 3, not step 4. No: do step 4,
    not step 3.
@@ -76,7 +84,7 @@ Only an update may change `src/`, `harness/` and `test/`.
    ```
    git add -A
    git -c user.name=me -c user.email=me@localhost commit --no-verify -m "My own changes"
-   git fetch https://github.com/thedarklab-studio/tictac-buddy main
+   git fetch https://github.com/thedarklab-studio/desk-buddy main
    git -c user.name=me -c user.email=me@localhost merge FETCH_HEAD -m "Newest version"
    ```
 
@@ -84,8 +92,11 @@ Only an update may change `src/`, `harness/` and `test/`.
 
    ```
    git checkout --theirs settings.json
-   node bin/keep-my-settings.js ../tictac-buddy-backup/settings.json settings.json
+   node bin/keep-my-settings.js ../desk-buddy-backup/settings.json settings.json
    ```
+
+   In an old copy, a `CONFLICT` can also be about a file's name: keep the
+   file under its new name, and delete the one with `tictac-buddy` in its name.
 
    `CONFLICT` in another file: do step 5 for it. Between `<<<<<<<` and
    `=======` is the person's, from there to `>>>>>>>` the new one. No such
@@ -105,33 +116,45 @@ Only an update may change `src/`, `harness/` and `test/`.
    - Windows: `Get-ChildItem -Recurse -File | Where-Object { $_.LastWriteTime -gt (Get-Item package.json).LastWriteTime } | ForEach-Object { $_.LastWriteTime = Get-Date; $_.FullName }`
 
    Keep that list. If nearly every file is in it, the dates say nothing: ask
-   the person what they changed. If `../tictac-buddy-new` is there already,
+   the person what they changed. If `../desk-buddy-new` is there already,
    delete it. Then get the new version. If a command fails, stop there:
 
    ```
-   mkdir ../tictac-buddy-new
-   curl -fL -o ../tictac-buddy-new.tar.gz https://github.com/thedarklab-studio/tictac-buddy/archive/refs/heads/main.tar.gz
-   tar -xzf ../tictac-buddy-new.tar.gz -C ../tictac-buddy-new --strip-components 1
+   mkdir ../desk-buddy-new
+   curl -fL -o ../desk-buddy-new.tar.gz https://github.com/thedarklab-studio/desk-buddy/archive/refs/heads/main.tar.gz
+   tar -xzf ../desk-buddy-new.tar.gz -C ../desk-buddy-new --strip-components 1
    ```
 
    Put it over the old one:
-   - Mac, Linux: `cp -Rp ../tictac-buddy-new/. .`
-   - Windows: `robocopy ..\tictac-buddy-new . /E`
+   - Mac, Linux: `cp -Rp ../desk-buddy-new/. .`
+   - Windows: `robocopy ..\desk-buddy-new . /E`
 
    Straight after that, put the person's settings back:
 
    ```
-   node bin/keep-my-settings.js ../tictac-buddy-backup/settings.json ../tictac-buddy-new/settings.json
+   node bin/keep-my-settings.js ../desk-buddy-backup/settings.json ../desk-buddy-new/settings.json
    ```
 
-   For every other file in the list that is also in `../tictac-buddy-new`,
-   do step 5: the person's is in `../tictac-buddy-backup`.
+   In an old copy, delete the files that have a new name now. Left there, they
+   make the check fail:
+   - Mac, Linux: `rm -f bin/tictac-buddy.js src/run-tictac-buddy.js harness/run-tictac-buddy-apart.cjs harness/rules/08-only-run-tictac-buddy-uses-device-adapters.js other-programs/opencode/tictac-buddy.js`
+   - Windows: `Remove-Item -ErrorAction SilentlyContinue bin\tictac-buddy.js, src\run-tictac-buddy.js, harness\run-tictac-buddy-apart.cjs, harness\rules\08-only-run-tictac-buddy-uses-device-adapters.js, other-programs\opencode\tictac-buddy.js`
+
+   For every other file in the list that is also in `../desk-buddy-new`,
+   do step 5: the person's is in `../desk-buddy-backup`. A file with
+   `tictac-buddy` in its name is there with `desk-buddy` in its place.
 5. **A file that both changed: keep both.**
    - A script, or another file with code or words: put the person's change in
      the new file. If you cannot tell which change is theirs, ask them. If
      the two cannot work together, keep the person's as
      `scripts/my-<name>.js`, with its own lines in `settings.json`.
    - A face or an icon: keep the person's.
+   - In an old copy, something of the person's may still use a name that is
+     gone: `bin/tictac-buddy.js` or `logs/tictac-buddy.log`. Look for
+     `tictac-buddy` in the files they changed or made, and ask whether
+     anything outside this folder starts it or sends to it, such as a login
+     item. There, change only that file name to `desk-buddy`, never the name
+     of the folder.
 6. **Check it**: `node harness/check.js` must end with "All good". If it
    says FAIL, run it in the backup folder too:
    - The backup has the same FAIL: leave it.
@@ -140,8 +163,10 @@ Only an update may change `src/`, `harness/` and `test/`.
    - It names a file that is not in the new version and that the person did
      not make: delete that file.
    - Anything else: fix it, most often by doing step 5 again.
-7. **OpenCode.** Only if `~/.config/opencode/plugin/tictac-buddy.js` exists,
-   copy the new `other-programs/opencode/tictac-buddy.js` over it.
+7. **OpenCode.** Only if `desk-buddy.js` or `tictac-buddy.js` is in
+   `~/.config/opencode/plugin/`, copy the new
+   `other-programs/opencode/desk-buddy.js` into it, and delete
+   `tictac-buddy.js` there: with both, everything is sent twice.
 8. **Stop the one that is running**, and never every Node program:
 
    | | Its number | What it is | Stop it |
@@ -150,15 +175,16 @@ Only an update may change `src/`, `harness/` and `test/`.
    | Linux | `ss -ltnp "sport = :4747"`, after `pid=` | `ps -o command= -p <number>` | `kill -INT <number>` |
    | Windows | `(Get-NetTCPConnection -LocalPort 4747 -State Listen).OwningProcess` | `(Get-CimInstance Win32_Process -Filter "ProcessId=<number>").CommandLine` | `Stop-Process -Id <number>` |
 
-   No number: go on. If what it is does not say `tictac-buddy` and `start`,
-   leave it and tell the person. Afterwards there must be no number.
+   No number: go on. If what it is does not say `desk-buddy` and `start`, or
+   `tictac-buddy` and `start` in an old copy, leave it and tell the person.
+   Afterwards there must be no number.
 9. **Start it**: steps 4 and 5 of "To set it up for a person".
 10. **Tell the person**, in a few plain sentences: what is new (compare
     `README.md` with the backup's), that their settings and scripts are still
     there, and where the backup is. Name every script that is on in
     `settings.json` but is not in the backup's: it came with the update, and
-    they can switch it off on the page. Delete `../tictac-buddy-new` and
-    `../tictac-buddy-new.tar.gz`. Leave the backup.
+    they can switch it off on the page. Delete `../desk-buddy-new` and
+    `../desk-buddy-new.tar.gz`. Leave the backup.
 
 ## Before and after every change
 
@@ -182,7 +208,7 @@ for a change, tell them which test and why.
 | `faces/<pack>/<name>.json` | One face |
 | `icons/<name>.json` | One icon, 11 x 11 |
 | `secrets.json` | Keys and passwords only. Git ignores it |
-| `logs/tictac-buddy.log` | What happened with the tictac buddy over USB. Git ignores it |
+| `logs/desk-buddy.log` | What happened with the desk buddy over USB. Git ignores it |
 | `other-programs/<name>/` | Files another program runs to tell the buddy what it is doing |
 | `src/`, `bin/` | The buddy itself |
 | `harness/`, `test/` | The check and the tests |
@@ -346,7 +372,7 @@ fills up, a graph.
 the button do something new, write a script that uses
 `whenButtonIsPressed` and set a press to its name. Pick a press that is
 set to `"nothing"`, so what the person already has keeps working.
-Try it with `node bin/tictac-buddy.js press` (add `--held 2` to hold it,
+Try it with `node bin/desk-buddy.js press` (add `--held 2` to hold it,
 `--twice` for a double press).
 
 For anything else, such as one thing after 5 seconds and another after
@@ -387,7 +413,7 @@ If there is no `"otherPrograms"` at all, add the whole group next to
 ## Another program
 
 A program that can run a command when things happen (a coding agent, a
-build) tells the buddy itself: `node bin/tictac-buddy.js send <event> --quiet`,
+build) tells the buddy itself: `node bin/desk-buddy.js send <event> --quiet`,
 or `POST http://127.0.0.1:4747/event` with `{"event": "<event>"}`. Put what
 it needs in `other-programs/<name>/` with a README. Use the events
 `working`, `needs-you` and `done`. Send `"source": "<name>"` too, or
@@ -395,17 +421,17 @@ it needs in `other-programs/<name>/` with a README. Use the events
 `"<name>": { "on": true }` under `"otherPrograms"` in `settings.json`: that
 gives it a switch on the page.
 
-## The tictac buddy over USB
+## The desk buddy over USB
 
-The program finds the tictac buddy by itself and shows every face on it. A
+The program finds the desk buddy by itself and shows every face on it. A
 script never talks to it: it sends events, as always. The terminal and the
 page say `No device found. Is the USB cable plugged in?` or
-`Connected to your tictac buddy on <port>`. What happened with it is in
-`logs/tictac-buddy.log`, which never passes 1 MB (the one before it is
-`logs/tictac-buddy.log.1`). Read it when the person says the tictac buddy shows
+`Connected to your desk buddy on <port>`. What happened with it is in
+`logs/desk-buddy.log`, which never passes 1 MB (the one before it is
+`logs/desk-buddy.log.1`). Read it when the person says the desk buddy shows
 nothing.
 
-If Problems says the tictac buddy:
+If Problems says the desk buddy:
 
 - **is not confirming the pictures it is sent**: it answers but draws
   nothing. Tell the person to check the four wires of the screen, then
@@ -420,14 +446,14 @@ If Problems says the tictac buddy:
   belongs in a script or in `other-programs/`.
 - A key, token or password goes in `secrets.json`, in the same place it
   would have in `settings.json`. The script reads it from `settings`.
-- Tictac buddy only listens on this computer. If the person asks to open it
+- Desk buddy only listens on this computer. If the person asks to open it
   to the network, tell them the check refuses it and leave it.
 
 ## Before you finish
 
 - `node harness/check.js` ends with "All good".
 - The page at `http://localhost:4747` shows the change, with nothing under
-  Problems. A running tictac buddy loads what you edit by itself: settings, a
+  Problems. A running desk buddy loads what you edit by itself: settings, a
   script, a face, an icon. If it is not running, start it with
-  `node bin/tictac-buddy.js start`. If it says tictac buddy is already running,
+  `node bin/desk-buddy.js start`. If it says desk buddy is already running,
   leave that one running: it is the person's.

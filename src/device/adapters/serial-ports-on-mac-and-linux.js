@@ -13,7 +13,7 @@ const RAW_BYTES = ['raw', '-echo', '-echoe', '-echok', '-echonl', '-icanon', '-i
 const STTY_TIME_LIMIT_MS = 3000;
 const MOST_BYTES_WAITING_TO_GO = 4096;
 // O_EXLOCK from the Mac's <fcntl.h>, which Node does not name: no other program that asks
-// for the lock, another tictac buddy included, can open the port while this lock is held.
+// for the lock, another desk buddy included, can open the port while this lock is held.
 const MAC_EXCLUSIVE_LOCK = 0x20;
 const { O_RDONLY, O_RDWR, O_NOCTTY, O_NONBLOCK } = constants;
 
@@ -91,10 +91,10 @@ export function createSerialPortsOnMacAndLinux({ platform = process.platform, de
 
 const NO_PORTS_HERE_YET = {
   listPortsThatMightBeTheBoard: () => [],
-  openPort: () => Promise.reject(new Error('Tictac buddy cannot open serial ports on this computer yet.')),
+  openPort: () => Promise.reject(new Error('Desk buddy cannot open serial ports on this computer yet.')),
 };
 
-/** The serial ports of the computer tictac buddy runs on. */
+/** The serial ports of the computer desk buddy runs on. */
 export function serialPortsForThisComputer(platform = process.platform) {
   return NAMES_OF_THE_BOARD[platform] ? createSerialPortsOnMacAndLinux({ platform }) : NO_PORTS_HERE_YET;
 }

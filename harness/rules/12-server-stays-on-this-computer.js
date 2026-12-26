@@ -4,9 +4,9 @@ import { readCoreFiles } from '../read-the-project.js';
 
 const THIS_COMPUTER_ONLY = "const HOST = '127.0.0.1';";
 const EVERY_NETWORK = /['"`](0\.0\.0\.0|::)['"`]/;
-const LEAVE_IT_CLOSED = 'Tictac buddy only listens on this computer (HOST, 127.0.0.1). Put it back. Opening it to the network lets anyone on the same wifi see the face and send it events, so only the person can decide that: tell them what it means, and that this check refuses it.';
+const LEAVE_IT_CLOSED = 'Desk buddy only listens on this computer (HOST, 127.0.0.1). Put it back. Opening it to the network lets anyone on the same wifi see the face and send it events, so only the person can decide that: tell them what it means, and that this check refuses it.';
 
-const NO_SERVER_OF_ITS_OWN = 'Remove the server. The page at http://localhost:4747 already has a box for every value in settings.json, and another program reaches tictac buddy with POST http://127.0.0.1:4747/event. If the person asked for something that needs a server of its own, tell them the check refuses it.';
+const NO_SERVER_OF_ITS_OWN = 'Remove the server. The page at http://localhost:4747 already has a box for every value in settings.json, and another program reaches desk buddy with POST http://127.0.0.1:4747/event. If the person asked for something that needs a server of its own, tell them the check refuses it.';
 
 function readJsFilesIn(root, folder) {
   if (!existsSync(join(root, folder))) return [];
@@ -17,7 +17,7 @@ function readJsFilesIn(root, folder) {
 export const rule = {
   id: 'server-stays-on-this-computer',
   says: `src/local-server.js keeps ${THIS_COMPUTER_ONLY}, every server listens on HOST, and no other address appears in src/ or bin/. No script or other program starts a server of its own.`,
-  why: 'Anyone on the same network could otherwise see the screen and send tictac buddy events. That is the person\'s decision, never a side effect of a change.',
+  why: 'Anyone on the same network could otherwise see the screen and send desk buddy events. That is the person\'s decision, never a side effect of a change.',
   async check({ root }) {
     const problems = [];
     const files = readCoreFiles(root);

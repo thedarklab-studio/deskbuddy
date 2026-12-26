@@ -10,7 +10,7 @@ const KEEP_MY_SETTINGS = fileURLToPath(new URL('../bin/keep-my-settings.js', imp
 
 /** Runs it as an agent does, in a folder where settings.json is the new version's. */
 function keepMySettings(context, mine, fromTheNewVersion) {
-  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-keep-'));
+  const folder = mkdtempSync(join(tmpdir(), 'desk-buddy-keep-'));
   context.after(() => rmSync(folder, { recursive: true, force: true }));
   writeFileSync(join(folder, 'mine.json'), mine);
   writeFileSync(join(folder, 'settings.json'), fromTheNewVersion);

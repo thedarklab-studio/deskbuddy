@@ -68,7 +68,7 @@ test('the problem of the button is looked at again, and goes when its cause does
 });
 
 test('the runner tells when a script starts or stops, so the button can look again', async (t) => {
-  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-scripts-change-'));
+  const folder = mkdtempSync(join(tmpdir(), 'desk-buddy-scripts-change-'));
   writeFileSync(join(folder, 'timer.js'), 'export function start({ whenButtonIsPressed }) { whenButtonIsPressed(() => {}); }');
   let changes = 0;
   const runner = createScriptRunner({ folder, send: () => ({ ok: true }), takeAway: () => {}, store: createStore(join(folder, 'store.json')), print: () => {}, problems: createProblemList(), whenTheScriptsChange: () => { changes += 1; } });

@@ -18,8 +18,8 @@ Claude Code can run a command at set moments. These are called hooks.
 1. Open `~/.claude/settings.json` (create it if it is not there).
 2. Add the `"hooks"` block from `settings.example.json` in this folder.
    If you already have a `"hooks"` block, add these entries inside it.
-3. Replace `/path/to/tictac-buddy` with the folder this project is in.
-4. Start tictac buddy, then start Claude Code and ask it something.
+3. Replace `/path/to/desk-buddy` with the folder this project is in.
+4. Start desk buddy, then start Claude Code and ask it something.
 
 Each entry runs `claude-code-hook.js` in this folder with the event to send. That file
 reads the message Claude Code passes to its hooks, which gives the name of
@@ -27,7 +27,7 @@ the tool being used and the text of a notification. It also keeps each
 Claude Code session apart, so one session working never hides another that
 needs you.
 
-If tictac buddy is not running, `claude-code-hook.js` does nothing and Claude Code carries
+If desk buddy is not running, `claude-code-hook.js` does nothing and Claude Code carries
 on as normal.
 
 If nothing happens, check which Node the hook uses: run `node -v`. If it

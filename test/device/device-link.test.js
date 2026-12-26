@@ -84,8 +84,8 @@ test('the link finds the board among a port that cannot be opened and one that a
   ports.plugInBoard('/dev/cu.usbmodem3', createPretendBoard(clock));
   link.start();
   await clock.advance(3000);
-  assert.deepEqual(link.status(), { connected: true, text: 'Connected to your tictac buddy on /dev/cu.usbmodem3' });
-  assert.deepEqual(statuses, [{ connected: true, text: 'Connected to your tictac buddy on /dev/cu.usbmodem3' }]);
+  assert.deepEqual(link.status(), { connected: true, text: 'Connected to your desk buddy on /dev/cu.usbmodem3' });
+  assert.deepEqual(statuses, [{ connected: true, text: 'Connected to your desk buddy on /dev/cu.usbmodem3' }]);
   assert.equal(ports.isOpen('/dev/cu.usbmodem2'), false, 'the port that answered with text is closed again');
   assert.match(logText(), /not-the-board {2}port=\/dev\/cu\.usbmodem1 why=cannot-open/);
   assert.match(logText(), /not-the-board {2}port=\/dev\/cu\.usbmodem2 why=no-answer/);
@@ -239,7 +239,7 @@ test('with two boards plugged in, the link uses one and stays with it', async ()
   for (let second_ = 0; second_ < 120; second_ += 1) {
     setup.link.draw(aPicture(second_));
     await setup.clock.advance(1000);
-    assert.equal(setup.link.status().text, 'Connected to your tictac buddy on /dev/cu.usbmodem1');
+    assert.equal(setup.link.status().text, 'Connected to your desk buddy on /dev/cu.usbmodem1');
   }
   assert.deepEqual(first.picture, aPicture(119));
   assert.equal(second.framesHeard.WHO_ARE_YOU, 0);

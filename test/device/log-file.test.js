@@ -8,7 +8,7 @@ import { createCappedLog, MOST_BYTES_IN_ONE_FILE } from '../../src/device/core/c
 import { createFakeClock } from './fake-clock.js';
 
 function inAFreshFolder(doThis) {
-  const folder = mkdtempSync(join(tmpdir(), 'tictac-buddy-log-'));
+  const folder = mkdtempSync(join(tmpdir(), 'desk-buddy-log-'));
   try {
     return doThis(folder);
   } finally {
@@ -21,12 +21,12 @@ test('the log file goes in logs/ and starts again past 1 MB, so the two files st
   const log = createCappedLog({ clock: createFakeClock(), file: createLogFile({ folder, whenItCannotWrite: () => assert.fail('it could write') }) });
   let number = 0;
   for (; number < 70_000; number += 1) log.write('board-log', { at: number, code: 'started', detail: number });
-  assert.deepEqual(readdirSync(folder).sort(), ['tictac-buddy.log', 'tictac-buddy.log.1']);
-  const current = statSync(join(folder, 'tictac-buddy.log')).size;
-  const before = statSync(join(folder, 'tictac-buddy.log.1')).size;
+  assert.deepEqual(readdirSync(folder).sort(), ['desk-buddy.log', 'desk-buddy.log.1']);
+  const current = statSync(join(folder, 'desk-buddy.log')).size;
+  const before = statSync(join(folder, 'desk-buddy.log.1')).size;
   assert.ok(current <= MOST_BYTES_IN_ONE_FILE && before <= MOST_BYTES_IN_ONE_FILE);
   assert.ok(current + before <= 2 * MOST_BYTES_IN_ONE_FILE);
-  assert.ok(readFileSync(join(folder, 'tictac-buddy.log'), 'utf8').endsWith(`at=${number - 1} code=started detail=${number - 1}\n`));
+  assert.ok(readFileSync(join(folder, 'desk-buddy.log'), 'utf8').endsWith(`at=${number - 1} code=started detail=${number - 1}\n`));
 }));
 
 test('a log opened again carries on in the same file, counting what is already in it', () => inAFreshFolder((root) => {
@@ -34,7 +34,7 @@ test('a log opened again carries on in the same file, counting what is already i
   const clock = createFakeClock();
   createCappedLog({ clock, file: createLogFile({ folder, whenItCannotWrite() {} }) }).write('found', { port: '/dev/ttyACM0' });
   createCappedLog({ clock, file: createLogFile({ folder, whenItCannotWrite() {} }) }).write('lost', { port: '/dev/ttyACM0' });
-  assert.equal(readFileSync(join(folder, 'tictac-buddy.log'), 'utf8').split('\n').length, 3);
+  assert.equal(readFileSync(join(folder, 'desk-buddy.log'), 'utf8').split('\n').length, 3);
 }));
 
 test('a log that cannot be written never throws, and says so once', () => inAFreshFolder((root) => {

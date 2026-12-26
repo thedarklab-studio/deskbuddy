@@ -16,17 +16,17 @@ Mac or Linux:
 
 ```
 mkdir -p ~/.config/opencode/plugin
-cp other-programs/opencode/tictac-buddy.js ~/.config/opencode/plugin/
+cp other-programs/opencode/desk-buddy.js ~/.config/opencode/plugin/
 ```
 
 Windows (PowerShell):
 
 ```
 mkdir -Force $HOME\.config\opencode\plugin
-copy other-programs\opencode\tictac-buddy.js $HOME\.config\opencode\plugin\
+copy other-programs\opencode\desk-buddy.js $HOME\.config\opencode\plugin\
 ```
 
-Start tictac buddy, then start OpenCode and ask it something.
+Start desk buddy, then start OpenCode and ask it something.
 
 To use it in one project only, copy the file to `.opencode/plugin/` inside
 that project instead.
@@ -45,7 +45,7 @@ switches. Add this next to `"scripts"`, or only the line for `"opencode"` if
 "otherPrograms": { "opencode": { "on": false } }
 ```
 
-To disconnect it for good, delete `tictac-buddy.js` from the folder you copied
+To disconnect it for good, delete `desk-buddy.js` from the folder you copied
 it to.
 
 ## Which OpenCode this is for
